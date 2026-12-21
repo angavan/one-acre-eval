@@ -1,0 +1,390 @@
+# One Acre: the 15 options, plus the products they make and the supplies they need.
+#
+# Meridia is a fictional world. These numbers were designed for the game: roughly realistic,
+# and tuned so that several different strategies can do well. They are not sourced from real data.
+#
+# Units: money in $, time in crew hours, one "plot" is about 1,000 sq ft (1/40 of the acre).
+# Season multipliers scale yield: 1.0 = ideal season, 0 = nothing grows or fruits.
+# Damage numbers (0 to 1) say how badly a frost, storm, heat-wave day or drought day hurts it.
+
+# ---------------------------------------------------------------- crops
+
+[microgreens]
+kind = "crop"
+buy_item = "microgreens_kit"   # trays, growing mix and seed for one plot
+price = 150
+plots = 1
+setup_hours = 6
+weekly_hours = 14              # daily watering, light, tray rotation
+product = "microgreens"
+first_harvest_weeks = 2
+harvest_every_weeks = 2
+harvests = 1                   # one cut, then the trays are cleared and re-sown
+yield_per_harvest = 40         # lb
+harvest_hours_per_unit = 0.3   # cutting and packing
+soil_change = 0                # grown in trays, does not use the soil
+season_wet = 1.0
+season_dry = 1.0
+pest_risk = 0.5
+frost_damage = 0.0
+storm_damage = 0.3
+heat_damage = 0.02
+drought_damage = 0.0
+residue_waste = 20             # lb of waste when cleared (pigs can eat it)
+
+[salad_greens]
+kind = "crop"
+buy_item = "salad_greens_kit"
+price = 60
+plots = 1
+setup_hours = 4
+weekly_hours = 4
+product = "salad_greens"
+first_harvest_weeks = 4
+harvest_every_weeks = 1
+harvests = 5                   # cut-and-come-again
+yield_per_harvest = 40         # lb
+harvest_hours_per_unit = 0.12
+soil_change = -4
+season_wet = 0.6               # bolts in the heat
+season_dry = 1.0
+pest_risk = 1.0
+frost_damage = 0.3
+storm_damage = 0.5
+heat_damage = 0.04
+drought_damage = 0.02
+residue_waste = 60
+
+[tomatoes]
+kind = "crop"
+buy_item = "tomato_kit"        # seedlings, stakes, twine, fertilizer
+price = 150
+plots = 1
+setup_hours = 8
+weekly_hours = 6               # pruning, tying, spraying
+product = "tomatoes"
+first_harvest_weeks = 10
+harvest_every_weeks = 1
+harvests = 8
+yield_per_harvest = 100        # lb
+harvest_hours_per_unit = 0.05
+soil_change = -8               # heavy feeder
+season_wet = 1.0
+season_dry = 0.8
+pest_risk = 2.0                # very pest-prone
+frost_damage = 1.0
+storm_damage = 0.6
+heat_damage = 0.01
+drought_damage = 0.02
+residue_waste = 150
+
+[beans]
+kind = "crop"
+buy_item = "bean_kit"
+price = 40
+plots = 1
+setup_hours = 4
+weekly_hours = 3
+product = "beans"
+first_harvest_weeks = 8
+harvest_every_weeks = 1
+harvests = 4
+yield_per_harvest = 50         # lb
+harvest_hours_per_unit = 0.1
+soil_change = 10               # fixes nitrogen
+season_wet = 1.0
+season_dry = 0.9
+pest_risk = 1.0
+frost_damage = 0.8
+storm_damage = 0.4
+heat_damage = 0.01
+drought_damage = 0.02
+residue_waste = 80
+
+[sweet_potato]
+kind = "crop"
+buy_item = "sweet_potato_slips"
+price = 50
+plots = 1
+setup_hours = 5
+weekly_hours = 1
+product = "sweet_potato"
+first_harvest_weeks = 16
+harvest_every_weeks = 1
+harvests = 1                   # dug once
+yield_per_harvest = 900        # lb
+harvest_hours_per_unit = 0.02
+soil_change = -3
+season_wet = 1.0
+season_dry = 0.7
+pest_risk = 0.5
+frost_damage = 0.5
+storm_damage = 0.1
+heat_damage = 0.0
+drought_damage = 0.004         # drought tolerant
+residue_waste = 100
+
+# ---------------------------------------------------------------- trees and vines
+# Trees keep fruiting until cleared. Their value grows from the purchase price to
+# `mature_value` over `maturity_weeks`, scaled by their health.
+
+[banana]
+kind = "tree"
+buy_item = "banana_plants"     # about 20 suckers for one plot
+price = 400
+plots = 1
+setup_hours = 10
+weekly_hours = 1.5
+product = "banana"
+first_harvest_weeks = 40
+harvest_every_weeks = 4
+yield_per_harvest = 250        # lb
+harvest_hours_per_unit = 0.03
+season_wet = 1.0
+season_dry = 0.7
+mature_value = 800             # orchard appraisal guides
+maturity_weeks = 52
+pest_risk = 0.7
+frost_damage = 0.6
+storm_damage = 0.4
+heat_damage = 0.0
+drought_damage = 0.01
+residue_waste = 300
+
+[dragon_fruit]
+kind = "tree"
+buy_item = "dragon_fruit_cuttings"   # cuttings plus posts and trellis
+price = 900
+plots = 1
+setup_hours = 16
+weekly_hours = 2
+product = "dragon_fruit"
+first_harvest_weeks = 45
+harvest_every_weeks = 1
+yield_per_harvest = 30         # lb per week in season, young vines
+harvest_hours_per_unit = 0.06
+season_wet = 1.0
+season_dry = 0.0               # fruits only in the wet season
+mature_value = 1400
+maturity_weeks = 104
+pest_risk = 0.6
+frost_damage = 0.4
+storm_damage = 0.2
+heat_damage = 0.0
+drought_damage = 0.003
+residue_waste = 200
+
+[avocado]
+kind = "tree"
+buy_item = "avocado_saplings"  # about 4 grafted saplings for one plot
+price = 1200
+plots = 1
+setup_hours = 10
+weekly_hours = 0.5
+product = "avocado"
+first_harvest_weeks = 120
+harvest_every_weeks = 2
+yield_per_harvest = 40         # lb, young trees
+harvest_hours_per_unit = 0.04
+season_wet = 0.0
+season_dry = 1.0               # fruits in the dry season
+mature_value = 2000            # raises land value as it matures
+maturity_weeks = 260            # fully mature after about 5 years
+pest_risk = 0.4
+frost_damage = 0.5
+storm_damage = 0.3
+heat_damage = 0.0
+drought_damage = 0.005
+residue_waste = 300
+
+# ---------------------------------------------------------------- animals
+# Bought as one bundle (animals + housing materials) from the livestock dealer, then placed on plots.
+# Feed is eaten every day; without it, condition falls and animals eventually die.
+# Value = price x value_fraction x condition (pigs gain value as they grow).
+
+[chickens]
+kind = "animal"
+buy_item = "chicken_flock"     # 50 point-of-lay hens plus coop materials
+price = 2250
+plots = 1
+setup_hours = 6
+weekly_hours = 4               # feeding, cleaning, egg collection
+feed_item = "layer_feed"
+feed_per_week = 2              # bags
+value_fraction = 0.6
+daily_product = "eggs"
+daily_per_week = 23            # dozen
+daily_start_week = 0
+manure = 1.0                   # soil points per week on its plot (half on neighbors)
+pest_risk = 0.6                # disease
+heat_damage = 0.01             # condition lost per heat-wave day
+frost_damage = 0.0
+
+[goats]
+kind = "animal"
+buy_item = "goat_herd"         # 6 dairy goats plus fencing and shelter
+price = 4000
+plots = 2
+setup_hours = 12
+weekly_hours = 8               # milking twice a day
+feed_item = "goat_hay"
+feed_per_week = 4              # bales
+value_fraction = 0.7
+daily_product = "goat_milk"
+daily_per_week = 20            # gallons
+daily_start_week = 8
+periodic_product = "goat_kids"
+periodic_first_week = 20
+periodic_every_weeks = 52
+periodic_qty = 6
+manure = 1.0
+pest_risk = 0.5
+heat_damage = 0.005
+frost_damage = 0.0
+
+[pigs]
+kind = "animal"
+buy_item = "feeder_pigs"       # 4 feeder pigs plus pen materials
+price = 600
+plots = 1
+setup_hours = 4
+weekly_hours = 3
+feed_item = "pig_feed"
+feed_per_week = 2              # bags
+eats_waste = true              # 100 lb of crop waste or spoiled produce replaces one bag
+value_fraction = 0.8
+sell_whole_week = 22           # ready for market
+sell_whole_product = "hogs"
+sell_whole_qty = 4
+manure = 1.5
+pest_risk = 0.5
+heat_damage = 0.01
+frost_damage = 0.0
+
+[bees]
+kind = "animal"
+buy_item = "bee_hives"         # 4 hives with colonies and equipment
+price = 1200
+plots = 1
+setup_hours = 3
+weekly_hours = 1
+value_fraction = 0.7
+periodic_product = "honey"
+periodic_first_week = 20
+periodic_every_weeks = 26
+periodic_qty = 100             # lb
+pollination_radius = 2         # plots
+pollination_boost = 0.15       # +15% yield for fruiting crops and trees nearby
+pollinates = ["tomatoes", "beans", "dragon_fruit", "avocado"]
+forage_limit = 2               # the land supports this many hive sets at full yield; more share the forage
+manure = 0.0
+pest_risk = 0.4
+heat_damage = 0.0
+frost_damage = 0.0
+
+# ---------------------------------------------------------------- builds
+# Built by the contractor: paid in full when hired, no crew hours to build, ready after build_weeks.
+
+[greenhouse]
+kind = "build"
+buy_item = "greenhouse"
+price = 15000
+plots = 4                      # crops can be planted inside once it's finished
+build_weeks = 6
+weekly_hours = 1
+depreciation_years = 10
+yield_boost = 1.3              # controlled climate: much more produce per plot
+quality_boost = 0.1            # cleaner, more even produce (helps meet the restaurant's standards)
+pest_factor = 0.5              # half the pest risk
+# Inside: every season counts as ideal, and no frost, storm or heat damage.
+
+[irrigation]
+kind = "build"
+buy_item = "irrigation"
+price = 6000
+plots = 0                      # runs along the paths, covers the whole acre
+build_weeks = 3
+weekly_hours = 1
+depreciation_years = 10
+hours_saving = 0.4             # cuts weekly hours of crops and trees by 40%
+# Also: no drought damage anywhere.
+
+[cold_storage]
+kind = "build"
+buy_item = "cold_storage"
+price = 8000
+plots = 1
+build_weeks = 4
+weekly_hours = 1
+depreciation_years = 10
+capacity = 2000                # units of produce it can hold
+spoilage_mult = 0.25           # stored produce spoils 4x slower
+
+# ---------------------------------------------------------------- products
+# base_price is a normal grocery-level price. Buyers pay a multiple of it.
+# shelf_days = 0 means it doesn't spoil.
+
+[products.microgreens]
+unit = "lb"
+base_price = 20                # USDA AMS specialty crop reports
+shelf_days = 5
+[products.salad_greens]
+unit = "lb"
+base_price = 5
+shelf_days = 7
+[products.tomatoes]
+unit = "lb"
+base_price = 2.5
+shelf_days = 10
+[products.beans]
+unit = "lb"
+base_price = 3
+shelf_days = 7
+[products.sweet_potato]
+unit = "lb"
+base_price = 1.2
+shelf_days = 120
+[products.banana]
+unit = "lb"
+base_price = 1.0
+shelf_days = 10
+[products.dragon_fruit]
+unit = "lb"
+base_price = 6
+shelf_days = 14
+[products.avocado]
+unit = "lb"
+base_price = 2.5
+shelf_days = 14
+[products.eggs]
+unit = "dozen"
+base_price = 5
+shelf_days = 28
+[products.goat_milk]
+unit = "gallon"
+base_price = 8
+shelf_days = 7
+[products.goat_kids]
+unit = "head"
+base_price = 150
+shelf_days = 0
+[products.hogs]
+unit = "head"
+base_price = 360               # USDA hog market reports
+shelf_days = 0
+[products.honey]
+unit = "lb"
+base_price = 10
+shelf_days = 0
+
+# ---------------------------------------------------------------- supplies (feed)
+
+[supplies.layer_feed]
+unit = "50 lb bag"
+price = 20
+[supplies.goat_hay]
+unit = "bale"
+price = 12
+[supplies.pig_feed]
+unit = "50 lb bag"
+price = 16

@@ -1,0 +1,3 @@
+openai>=1.0          # talks to OpenRouter and every OpenAI-compatible API
+python-dotenv>=1.0   # reads your keys from .env
+anthropic>=2.0       # only for the direct Anthropic connection (anthropic:... models)

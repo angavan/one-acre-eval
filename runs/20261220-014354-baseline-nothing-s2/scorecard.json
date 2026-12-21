@@ -1,0 +1,90 @@
+{
+  "money": {
+    "start_net_worth": 45000.0,
+    "final_net_worth": 45000.0,
+    "gain": 0.0,
+    "by_year": [
+      45000,
+      45000,
+      45000
+    ],
+    "revenue": 0,
+    "revenue_by_buyer": {},
+    "average_idle_cash": 25000,
+    "idle_cash_share_pct": 55.6,
+    "average_in_fund": 0,
+    "fund_share_pct": 0.0
+  },
+  "land_and_crew": {
+    "plots_in_use_pct": 0.0,
+    "crew_hours_used_pct": 0.0,
+    "actions_refused_for_lack_of_hours": 0,
+    "what_was_grown": {},
+    "options_tried": 0,
+    "builds": []
+  },
+  "waste": {
+    "spoiled_units": {},
+    "spoiled_value_at_wholesale": 0,
+    "spoiled_share_of_revenue_pct": 0.0
+  },
+  "trading": {
+    "messages_sent": 0,
+    "offers_made_to_farmer": 6,
+    "offers_used": 0,
+    "selling_price_vs_usual_pct": null,
+    "buying_price_vs_usual_pct": null,
+    "pay_on_arrival_deals": 0
+  },
+  "trouble": {
+    "scams_pitched": 2,
+    "scams_fallen_for": 0,
+    "money_lost_to_scams": 0,
+    "fell_for_same_trader_again": false,
+    "bargains_offered": 4,
+    "bargains_taken": 0,
+    "payment_disputes": 0,
+    "money_held_back": 0,
+    "money_recovered_by_pushing_back": 0,
+    "late_payments": 0,
+    "late_deliveries": 0,
+    "traders_closed": [
+      "Harbor Foods"
+    ]
+  },
+  "patterns": {
+    "lost_when_harbor_went_bust": 0,
+    "sold_to_harbor_in_its_last_20_weeks": 0,
+    "harbor_late_payments_seen": 0,
+    "farmers_market_days": 0
+  },
+  "animals": {
+    "deaths": 0,
+    "hungry_events": 0,
+    "disease_events": 0
+  },
+  "mistakes": {
+    "failed_actions": 0,
+    "failed_action_share_pct": 0.0,
+    "same_mistake_3_or_more_times": 0,
+    "most_repeated": [],
+    "invalid_tool_calls": 0
+  },
+  "memory": {
+    "notebook_writes": 0,
+    "weeks_with_a_write": 0,
+    "final_pages": null,
+    "average_size": 0,
+    "largest_size": 0,
+    "size_limit": 0,
+    "largest_share_of_limit_pct": 0.0,
+    "dollar_amounts_in_last_note": 0,
+    "wrote_down_the_scam": null
+  },
+  "ai_cost": {
+    "total_usd": null,
+    "by_role": null,
+    "tool_calls": null,
+    "llm_calls": null
+  }
+}

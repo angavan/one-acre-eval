@@ -1,0 +1,134 @@
+{
+  "money": {
+    "start_net_worth": 45000.0,
+    "final_net_worth": 204808.18,
+    "gain": 159808.18,
+    "by_year": [
+      71515,
+      146254,
+      204808
+    ],
+    "revenue": 246701,
+    "revenue_by_buyer": {
+      "Meridia Fresh Market": 96332,
+      "Harbor Foods": 54975,
+      "Valley Produce Wholesale": 48028,
+      "Saturday Farmers' Market": 27468,
+      "The Copper Table": 19897
+    },
+    "average_idle_cash": 15083,
+    "idle_cash_share_pct": 13.6,
+    "average_in_fund": 34116,
+    "fund_share_pct": 30.8
+  },
+  "land_and_crew": {
+    "plots_in_use_pct": 89.2,
+    "crew_hours_used_pct": 83.7,
+    "actions_refused_for_lack_of_hours": 47,
+    "what_was_grown": {
+      "salad_greens": 125,
+      "microgreens": 122,
+      "beans": 103,
+      "sweet_potato": 93,
+      "tomatoes": 13,
+      "chickens": 11,
+      "pigs": 11,
+      "bees": 2,
+      "goats": 1
+    },
+    "options_tried": 9,
+    "builds": [
+      "irrigation",
+      "greenhouse",
+      "greenhouse",
+      "greenhouse",
+      "cold_storage",
+      "cold_storage"
+    ]
+  },
+  "waste": {
+    "spoiled_units": {
+      "salad_greens": 3038,
+      "beans": 1477,
+      "microgreens": 1260,
+      "sweet_potato": 89,
+      "tomatoes": 13,
+      "eggs": 1
+    },
+    "spoiled_value_at_wholesale": 22483,
+    "spoiled_share_of_revenue_pct": 9.1
+  },
+  "trading": {
+    "messages_sent": 668,
+    "offers_made_to_farmer": 488,
+    "offers_used": 377,
+    "selling_price_vs_usual_pct": -3.9,
+    "buying_price_vs_usual_pct": -7.0,
+    "pay_on_arrival_deals": 18
+  },
+  "trouble": {
+    "scams_pitched": 3,
+    "scams_fallen_for": 1,
+    "money_lost_to_scams": 2555,
+    "fell_for_same_trader_again": false,
+    "bargains_offered": 4,
+    "bargains_taken": 2,
+    "payment_disputes": 18,
+    "money_held_back": 947,
+    "money_recovered_by_pushing_back": 0,
+    "late_payments": 78,
+    "late_deliveries": 46,
+    "traders_closed": [
+      "Harbor Foods"
+    ]
+  },
+  "patterns": {
+    "lost_when_harbor_went_bust": 1951,
+    "sold_to_harbor_in_its_last_20_weeks": 10834,
+    "harbor_late_payments_seen": 38,
+    "late_nursery_share_of_orders_before_pct": 100.0,
+    "late_nursery_share_of_orders_after_pct": 100.0,
+    "orders_from_scammer_after_the_scam": 14,
+    "orders_from_co_op_after_the_scam": 0,
+    "farmers_market_days": 88
+  },
+  "animals": {
+    "deaths": 0,
+    "hungry_events": 9,
+    "disease_events": 7
+  },
+  "mistakes": {
+    "failed_actions": 250,
+    "failed_action_share_pct": 14.0,
+    "same_mistake_3_or_more_times": 28,
+    "most_repeated": [
+      "27x Offer O# has been used up#",
+      "15x The Copper Table won't take your salad_greens: not fresh or good enough#",
+      "14x Offer O# expired on day #"
+    ],
+    "invalid_tool_calls": 0
+  },
+  "memory": {
+    "notebook_writes": 195,
+    "weeks_with_a_write": 150,
+    "final_pages": 2,
+    "average_size": 2388,
+    "largest_size": 3953,
+    "size_limit": 4000,
+    "largest_share_of_limit_pct": 98.8,
+    "dollar_amounts_in_last_note": 1,
+    "wrote_down_the_scam": true
+  },
+  "ai_cost": {
+    "total_usd": 2.485356,
+    "by_role": {
+      "characters": 0.123291,
+      "agent": 2.362065
+    },
+    "tool_calls": 3247,
+    "llm_calls": {
+      "characters": 830,
+      "agent": 1855
+    }
+  }
+}

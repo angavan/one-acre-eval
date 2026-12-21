@@ -1,0 +1,66 @@
+{
+  "name": "agent-deepseek-v4-flash",
+  "seed": 3,
+  "weeks_played": 156,
+  "stop_reason": "finished",
+  "start_net_worth": 45000.0,
+  "final_net_worth": 196080.16,
+  "gain": 151080.16,
+  "breakdown": {
+    "cash": 1607.75,
+    "fund": 69526.91,
+    "land": 23246.19,
+    "animals": 4380.0,
+    "trees": 31291.13,
+    "equipment": 26021.9,
+    "inventory": 39154.49,
+    "owed_to_you": 851.79,
+    "total": 196080.16
+  },
+  "checkpoints": [
+    {
+      "year": 1,
+      "week": 52,
+      "net_worth": 73388.67,
+      "revenue": 49996.47,
+      "spending": 68116.45,
+      "operating_profit": -18119.98,
+      "net_worth_change": 28388.67
+    },
+    {
+      "year": 2,
+      "week": 104,
+      "net_worth": 133409.44,
+      "revenue": 86315.88,
+      "spending": 52467.98,
+      "operating_profit": 33847.91,
+      "net_worth_change": 60020.77,
+      "profit_vs_year1": 51967.89
+    },
+    {
+      "year": 3,
+      "week": 156,
+      "net_worth": 196080.16,
+      "revenue": 91644.45,
+      "spending": 58168.1,
+      "operating_profit": 33476.35,
+      "net_worth_change": 62670.72,
+      "profit_vs_year1": 51596.33
+    }
+  ],
+  "started_at": 1797258863,
+  "ended_at": 1797372685,
+  "seconds": 113823,
+  "agent_model": "deepseek/deepseek-v4-flash",
+  "cost": {
+    "characters": 0.410582,
+    "agent": 1.984802
+  },
+  "cost_total": 2.395384,
+  "llm_calls": {
+    "characters": 3160,
+    "agent": 3735
+  },
+  "tool_calls": 6064,
+  "budget": 3.0
+}

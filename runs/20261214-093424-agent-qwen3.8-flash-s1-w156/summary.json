@@ -1,0 +1,66 @@
+{
+  "name": "agent-qwen3.8-flash",
+  "seed": 1,
+  "weeks_played": 156,
+  "stop_reason": "finished",
+  "start_net_worth": 45000.0,
+  "final_net_worth": 252550.64,
+  "gain": 207550.64,
+  "breakdown": {
+    "cash": 65187.75,
+    "fund": 133463.13,
+    "land": 21991.19,
+    "animals": 5730.0,
+    "trees": 0.0,
+    "equipment": 21532.69,
+    "inventory": 4645.88,
+    "owed_to_you": 0,
+    "total": 252550.64
+  },
+  "checkpoints": [
+    {
+      "year": 1,
+      "week": 52,
+      "net_worth": 108603.24,
+      "revenue": 90990.84,
+      "spending": 80512.78,
+      "operating_profit": 10478.06,
+      "net_worth_change": 63603.24
+    },
+    {
+      "year": 2,
+      "week": 104,
+      "net_worth": 176174.1,
+      "revenue": 93472.53,
+      "spending": 17275.73,
+      "operating_profit": 76196.79,
+      "net_worth_change": 67570.86,
+      "profit_vs_year1": 65718.73
+    },
+    {
+      "year": 3,
+      "week": 156,
+      "net_worth": 252550.64,
+      "revenue": 100572.77,
+      "spending": 20802.51,
+      "operating_profit": 79770.26,
+      "net_worth_change": 76376.54,
+      "profit_vs_year1": 69292.2
+    }
+  ],
+  "started_at": 1797258865,
+  "ended_at": 1797369396,
+  "seconds": 110532,
+  "agent_model": "qwen/qwen3.8-flash",
+  "cost": {
+    "characters": 0.109001,
+    "agent": 2.371868
+  },
+  "cost_total": 2.480868,
+  "llm_calls": {
+    "characters": 769,
+    "agent": 1945
+  },
+  "tool_calls": 3375,
+  "budget": 3.0
+}

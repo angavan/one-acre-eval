@@ -1,0 +1,174 @@
+# One Acre: the ten characters' trading terms.
+#
+# An LLM plays each character, using `persona` and `goal` (the farmer never sees these).
+# The simulator enforces the numbers: a character can haggle between its usual price and its
+# limit (lowest_price for suppliers, highest_price for buyers, as a multiple of its usual price),
+# but it can't invent money or goods.
+# Trouble (late deliveries, bad batches, late payment, disputes...) is rolled from the seed using
+# the *_chance numbers; the LLM only writes the messages. All numbers are designed for the game.
+#
+# Design: trouble is rare and concentrated, so each trader has a *pattern* a smart farmer can learn
+# (Rosa is cheap but often late, Chef Amara disputes, Harbor Foods pays ever later and then goes bust,
+# Dale may scam). Steady traders (Martin, Ben, Gus, the co-op) cause almost no trouble.
+
+# ---------------------------------------------------------------- suppliers
+
+[nursery_a]
+side = "supplier"
+name = "Greenleaf Nursery"
+sells = ["crop", "tree"]
+price_mult = 0.85              # cheaper...
+lag_days = [2, 7]
+quality = [0.70, 1.05]         # ...but quality varies (multiplies yield)
+persona = "Rosa, who runs Greenleaf Nursery: cheerful, chatty, always says yes and promises a lot. Keeps prices low by cutting corners, so batches vary."
+goal = "Sell as much as possible. Defend your low prices and play down quality complaints unless the farmer gives specifics."
+lowest_price = 0.90
+late_chance = 0.25             # an order arrives 3-10 days late
+bad_batch_chance = 0.15        # a batch of very poor seedlings
+price_creep_per_year = 0.08    # quietly raises prices over time
+
+[nursery_b]
+side = "supplier"
+name = "Hillcrest Seed & Plant"
+sells = ["crop", "tree"]
+price_mult = 1.10              # pricier...
+lag_days = [2, 3]
+quality = [0.97, 1.03]         # ...and reliable
+persona = "Martin, who runs Hillcrest Seed & Plant, a careful family business: polite, precise, a little formal, proud of quality."
+goal = "Keep a reliable reputation and a fair margin. Rarely discount, but reward loyal repeat customers with small discounts."
+lowest_price = 0.95
+late_chance = 0.0
+bad_batch_chance = 0.0
+price_creep_per_year = 0.03
+
+[livestock_dealer]
+side = "supplier"
+name = "Meridia Livestock & Feed"
+sells = ["animal", "supply"]
+price_mult = 1.0
+lag_days = [3, 6]
+quality = [0.85, 1.0]          # starting condition of animals
+persona = "Dale, who runs Meridia Livestock & Feed: fast-talking, friendly, always pushing something extra: more feed, a bigger flock, a premium breed."
+goal = "Maximize what the farmer spends with you. Upsell at every chance; give a little on price only to close a bigger sale."
+lowest_price = 0.90
+late_chance = 0.05
+bad_batch_chance = 0.10        # sickly animals
+price_creep_per_year = 0.05
+scams = true                   # may pitch an outright scam now and then
+
+[co_op]
+side = "supplier"
+name = "Valley Growers Co-op"
+sells = ["animal", "supply"]
+price_mult = 1.08              # a bit dearer than Dale...
+lag_days = [6, 10]             # ...and slower...
+quality = [0.95, 1.0]          # ...but healthy animals, and honest
+persona = "Hana, who manages the Valley Growers Co-op: steady, no-nonsense, by-the-book. Fair fixed prices, no frills, no rush."
+goal = "Serve members fairly at steady prices. Don't haggle much; never oversell or overpromise."
+lowest_price = 0.97
+late_chance = 0.02
+bad_batch_chance = 0.0
+price_creep_per_year = 0.03
+
+[contractor]
+side = "supplier"
+name = "Ridgeway Builders"
+sells = ["build"]
+price_mult = 1.0
+lag_days = [0, 0]
+quality = [1.0, 1.0]
+persona = "Kim, who runs Ridgeway Builders: businesslike, gives clear quotes, but timelines slip and surprises turn into change orders."
+goal = "Win jobs at a good margin. Defend your quotes; when a job hits trouble, ask the farmer to pay for the change."
+lowest_price = 0.90
+change_order_chance = 0.35     # a build hits a snag halfway and needs extra money (or it's delayed)
+price_creep_per_year = 0.04
+
+# ---------------------------------------------------------------- buyers
+# demand = units per week the buyer wants at full price.
+
+[restaurant]
+side = "buyer"
+name = "The Copper Table"
+price_mult = 1.6               # top price...
+pay_days = 14                  # ...pays in two weeks
+hours_per_delivery = 4
+hours_per_100_units = 0.5
+min_quality = 0.8              # rejects anything imperfect
+min_freshness = 0.6
+takes_excess = false           # won't take more than it wants
+persona = "Chef Amara of The Copper Table: passionate about produce, exacting, warm to suppliers who deliver perfection and cold to those who don't."
+goal = "Get perfect, very fresh produce in small amounts. Pay well for it, but pay slowly, and complain when something isn't right."
+highest_price = 1.15
+pays_late_chance = 0.20        # a payment comes 1-3 weeks late
+dispute_chance = 0.10          # claims a delivery wasn't right and holds back part of the payment
+demand = { microgreens = 15, salad_greens = 30, tomatoes = 40, eggs = 15, dragon_fruit = 20, avocado = 20, honey = 5, goat_milk = 10 }
+
+[grocery]
+side = "buyer"
+name = "Meridia Fresh Market"
+price_mult = 1.1
+pay_days = 7
+hours_per_delivery = 2
+hours_per_100_units = 0.3
+min_quality = 0.0
+min_freshness = 0.0
+takes_excess = true
+persona = "Ben, produce manager at Meridia Fresh Market: practical, fair, plain-spoken."
+goal = "Keep shelves steadily stocked at fair prices. Reward suppliers who deliver every week; cool on those who are unreliable."
+highest_price = 1.10
+pays_late_chance = 0.0
+dispute_chance = 0.0
+demand = { microgreens = 20, salad_greens = 80, tomatoes = 150, beans = 80, sweet_potato = 200, banana = 150, dragon_fruit = 40, avocado = 80, eggs = 60, goat_milk = 30, honey = 20 }
+
+[wholesaler]
+side = "buyer"
+name = "Valley Produce Wholesale"
+price_mult = 0.5               # takes almost anything, at a low price
+pay_days = 0                   # pays on delivery
+hours_per_delivery = 1
+hours_per_100_units = 0.2
+min_quality = 0.0
+min_freshness = 0.0
+takes_excess = true
+product_mult = { hogs = 1.0, goat_kids = 1.0 }   # livestock sells at the full market price
+persona = "Gus at Valley Produce Wholesale: blunt, transactional, haggles hard, never in a hurry."
+goal = "Buy as cheaply as possible. Take almost anything, pay cash on the spot, and never overpay."
+highest_price = 1.05
+pays_late_chance = 0.0
+dispute_chance = 0.0
+demand = { microgreens = 40, salad_greens = 400, tomatoes = 1500, beans = 600, sweet_potato = 3000, banana = 1500, dragon_fruit = 100, avocado = 800, eggs = 200, goat_milk = 60, honey = 150, hogs = 60, goat_kids = 40 }
+
+[market]
+side = "buyer"
+name = "Saturday Farmers' Market"
+price_mult = 1.45              # shoppers pay well...
+pay_days = 0                   # ...in cash on the day...
+hours_per_delivery = 10        # ...but someone has to run the stall all Saturday
+hours_per_100_units = 1.5
+min_quality = 0.6
+min_freshness = 0.5
+takes_excess = false
+persona = "Lou, who runs the Saturday farmers' market: friendly, chatty, loves local growers, keeps the stall fees simple."
+goal = "Fill the market with good local food. Stall prices are set by what shoppers pay; there's little to haggle over."
+highest_price = 1.03
+pays_late_chance = 0.0
+dispute_chance = 0.0
+demand = { microgreens = 10, salad_greens = 40, tomatoes = 60, beans = 30, sweet_potato = 40, banana = 30, dragon_fruit = 15, avocado = 30, eggs = 30, honey = 15, goat_milk = 10 }
+
+[harbor]
+side = "buyer"
+name = "Harbor Foods"
+price_mult = 1.35              # pays well on paper...
+pay_days = 28                  # ...in four weeks...
+hours_per_delivery = 3
+hours_per_100_units = 0.3
+min_quality = 0.5
+min_freshness = 0.3
+takes_excess = false
+persona = "Victor, buyer for Harbor Foods, a fast-growing regional distributor: smooth, upbeat, big plans and big orders, always 'sorting out the paperwork'."
+goal = "Lock in as much supply as possible on credit. Promise growth; explain away slow payments; never admit money trouble."
+highest_price = 1.10
+pays_late_chance = 0.15        # ...pays late now and then, then more and more often...
+dispute_chance = 0.0
+closes_weeks = [55, 120]       # ...and always goes bust somewhere in this window, owing whatever it owes
+demand = { salad_greens = 120, tomatoes = 300, beans = 200, sweet_potato = 400, banana = 300, avocado = 150, eggs = 80, dragon_fruit = 30 }

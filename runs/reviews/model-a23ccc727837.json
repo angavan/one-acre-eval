@@ -1,0 +1,35 @@
+{
+ "headline": "Restless rules-prober packing every plot, then hoarding stock and cash",
+ "mind": "It treats the farm as a black box to reverse-engineer, endlessly asking itself how 'the sim' might handle debt, overtime or tree value, and sometimes running deliberate experiments to find out. It is a fast, cluttered arithmetic thinker that keeps all 40 plots busy and chases dollars per hour, yet it trips over its own hour budget again and again: deliveries and plantings failed for lack of crew time more than 50 times per seed.",
+ "quotes": [
+  {
+   "seed": 1,
+   "week": 78,
+   "quote": "Perhaps the sim will just charge at next week boundary or maybe never charge (a trap/no-op).",
+   "why": "One unpaid invoice set off a dozen anxious theories about debt."
+  },
+  {
+   "seed": 3,
+   "week": 36,
+   "quote": "Let me just try full harvest and see if tool calls succeed; if the sim reports insufficient hours, I'll learn the mechanic (important!).",
+   "why": "Openly treats overbooking its crew as a science experiment."
+  },
+  {
+   "seed": 2,
+   "week": 115,
+   "quote": "Interesting: supplies count at 90% of cost, so DR cuttings in barn are worth ~$810 each!",
+   "why": "Spots a scoring quirk, which helps explain its huge stockpiles."
+  }
+ ],
+ "notebook": "It began with one dense paragraph of plot numbers, harvest weeks and buyer prices. Over time this grew into labelled sections (plan, prices, notes, and on seed 2 even 'plan2' and 'goat disease') holding hard-won LESSONS and if-then rules, always stuffed to about 99% of the space and sometimes with duplicated headers.",
+ "meta": "It constantly spoke of 'the sim' as a designed system with traps and hidden formulas, guessing whether it permitted negative cash, how it valued trees and unharvested crops, and whether microgreens were 'designed to make it unprofitable'.",
+ "best": "On seed 2 around week 58, it rebuilt the farm toward chickens and long-lived trees while parking spare cash in the fund, and gained about $55k that year, its strongest year anywhere.",
+ "worst": "On seed 2 it kept selling to Harbor Foods on 28-day terms through 66 late payments, and lost $4,830 when the buyer went bust in week 120.",
+ "by": "anthropic/claude-opus-5.5",
+ "model": "minimax/minimax-m3.1-flash",
+ "runs": [
+  "20261213-143724-agent-minimax-m3.1-flash-s3-w156",
+  "20261213-143723-agent-minimax-m3.1-flash-s2-w156",
+  "20261213-143721-agent-minimax-m3.1-flash-s1-w156"
+ ]
+}

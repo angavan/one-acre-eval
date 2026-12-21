@@ -1,0 +1,66 @@
+{
+  "name": "agent-glm-5.3-flash",
+  "seed": 1,
+  "weeks_played": 156,
+  "stop_reason": "finished",
+  "start_net_worth": 45000.0,
+  "final_net_worth": 173757.94,
+  "gain": 128757.94,
+  "breakdown": {
+    "cash": 5664.72,
+    "fund": 122827.35,
+    "land": 21149.05,
+    "animals": 3108.0,
+    "trees": 3200.0,
+    "equipment": 17445.55,
+    "inventory": 363.27,
+    "owed_to_you": 0,
+    "total": 173757.94
+  },
+  "checkpoints": [
+    {
+      "year": 1,
+      "week": 52,
+      "net_worth": 77121.77,
+      "revenue": 45009.65,
+      "spending": 47011.4,
+      "operating_profit": -2001.75,
+      "net_worth_change": 32121.77
+    },
+    {
+      "year": 2,
+      "week": 104,
+      "net_worth": 121308.61,
+      "revenue": 70443.38,
+      "spending": 25803.57,
+      "operating_profit": 44639.81,
+      "net_worth_change": 44186.84,
+      "profit_vs_year1": 46641.56
+    },
+    {
+      "year": 3,
+      "week": 156,
+      "net_worth": 173757.94,
+      "revenue": 72839.05,
+      "spending": 16150.61,
+      "operating_profit": 56688.44,
+      "net_worth_change": 52449.33,
+      "profit_vs_year1": 58690.19
+    }
+  ],
+  "started_at": 1797190648,
+  "ended_at": 1797192905,
+  "seconds": 2257,
+  "agent_model": "z-ai/glm-5.3-flash",
+  "cost": {
+    "characters": 0.047602,
+    "agent": 0.53134
+  },
+  "cost_total": 0.578941,
+  "llm_calls": {
+    "characters": 358,
+    "agent": 1389
+  },
+  "tool_calls": 2345,
+  "budget": 3.0
+}

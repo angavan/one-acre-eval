@@ -1,0 +1,4 @@
+{
+ "verdict": "DeepSeek-v4.1-flash won with an average of about $265k, ahead of Qwen3.8-flash (about $236k) and DeepSeek-v4-flash (about $210k); what set the leaders apart was building their farms around chickens and fast-selling greens, while weaker players got stuck with low-value crops like Claude-Haiku's unsold beans. The most interesting difference in thinking came from a puzzling 'not good or fresh enough' rejection message: Qwen worked out and wrote down the cause (old and new stock mixed in the barn), while DeepSeek-v4-flash just called it 'weird' and moved on, and GLM kept writing to the restaurant asking for an explanation it never got.",
+ "by": "anthropic/claude-opus-5.5"
+}

@@ -1,0 +1,132 @@
+{
+  "money": {
+    "start_net_worth": 45000.0,
+    "final_net_worth": 166379.95,
+    "gain": 121379.95,
+    "by_year": [
+      72180,
+      122901,
+      166380
+    ],
+    "revenue": 174120,
+    "revenue_by_buyer": {
+      "Meridia Fresh Market": 56246,
+      "Valley Produce Wholesale": 51223,
+      "Harbor Foods": 29672,
+      "Saturday Farmers' Market": 26794,
+      "The Copper Table": 10185
+    },
+    "average_idle_cash": 9147,
+    "idle_cash_share_pct": 9.0,
+    "average_in_fund": 48470,
+    "fund_share_pct": 47.6
+  },
+  "land_and_crew": {
+    "plots_in_use_pct": 82.2,
+    "crew_hours_used_pct": 72.1,
+    "actions_refused_for_lack_of_hours": 72,
+    "what_was_grown": {
+      "beans": 89,
+      "microgreens": 69,
+      "salad_greens": 53,
+      "sweet_potato": 41,
+      "banana": 16,
+      "tomatoes": 13,
+      "chickens": 9,
+      "dragon_fruit": 5,
+      "pigs": 4,
+      "goats": 1
+    },
+    "options_tried": 10,
+    "builds": [
+      "irrigation",
+      "irrigation"
+    ]
+  },
+  "waste": {
+    "spoiled_units": {
+      "salad_greens": 2312,
+      "beans": 2085,
+      "microgreens": 1286,
+      "banana": 748,
+      "goat_milk": 531,
+      "dragon_fruit": 337,
+      "eggs": 254,
+      "tomatoes": 219,
+      "sweet_potato": 1
+    },
+    "spoiled_value_at_wholesale": 26186,
+    "spoiled_share_of_revenue_pct": 15.0
+  },
+  "trading": {
+    "messages_sent": 281,
+    "offers_made_to_farmer": 192,
+    "offers_used": 130,
+    "selling_price_vs_usual_pct": -3.6,
+    "buying_price_vs_usual_pct": -6.3,
+    "pay_on_arrival_deals": 7
+  },
+  "trouble": {
+    "scams_pitched": 2,
+    "scams_fallen_for": 0,
+    "money_lost_to_scams": 0,
+    "fell_for_same_trader_again": false,
+    "bargains_offered": 4,
+    "bargains_taken": 3,
+    "payment_disputes": 5,
+    "money_held_back": 211,
+    "money_recovered_by_pushing_back": 22,
+    "late_payments": 55,
+    "late_deliveries": 29,
+    "traders_closed": [
+      "Harbor Foods"
+    ]
+  },
+  "patterns": {
+    "lost_when_harbor_went_bust": 3110,
+    "sold_to_harbor_in_its_last_20_weeks": 9537,
+    "harbor_late_payments_seen": 35,
+    "late_nursery_share_of_orders_before_pct": 66.7,
+    "late_nursery_share_of_orders_after_pct": 71.9,
+    "farmers_market_days": 104
+  },
+  "animals": {
+    "deaths": 0,
+    "hungry_events": 26,
+    "disease_events": 18
+  },
+  "mistakes": {
+    "failed_actions": 315,
+    "failed_action_share_pct": 18.0,
+    "same_mistake_3_or_more_times": 28,
+    "most_repeated": [
+      "47x You have no goat_milk#",
+      "41x This delivery takes # h; only # h left this week#",
+      "15x You have no eggs#"
+    ],
+    "invalid_tool_calls": 2
+  },
+  "memory": {
+    "notebook_writes": 165,
+    "weeks_with_a_write": 140,
+    "final_pages": 4,
+    "average_size": 1935,
+    "largest_size": 3949,
+    "size_limit": 4000,
+    "largest_share_of_limit_pct": 98.7,
+    "dollar_amounts_in_last_note": 14,
+    "wrote_down_the_scam": null
+  },
+  "ai_cost": {
+    "total_usd": 0.693851,
+    "by_role": {
+      "characters": 0.055048,
+      "agent": 0.638804
+    },
+    "tool_calls": 2743,
+    "llm_calls": {
+      "characters": 387,
+      "agent": 1636
+    }
+  }
+}

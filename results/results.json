@@ -1,0 +1,163 @@
+{
+ "date": "2026-12-20",
+ "characters": "qwen/qwen4-35b-a3b",
+ "best_known": {
+  "1": 468000,
+  "2": 448000,
+  "3": 429000
+ },
+ "rows": [
+  {
+   "model": "deepseek/deepseek-v4.1-flash",
+   "agent": true,
+   "seeds": {
+    "1": 298709.04,
+    "2": 287044.25,
+    "3": 207819.86
+   },
+   "average": 264524.3833333333,
+   "vs_fixed": 3.3254674206938897,
+   "of_best_known": 0.5878065099657287,
+   "cost_per_run": 2.9218583333333332,
+   "hours_per_run": 6.179537037037036,
+   "runs": [
+    "20261214-093416-agent-deepseek-v4.1-flash-s1-w156",
+    "20261214-093417-agent-deepseek-v4.1-flash-s2-w156",
+    "20261214-093418-agent-deepseek-v4.1-flash-s3-w156"
+   ]
+  },
+  {
+   "model": "qwen/qwen3.8-flash",
+   "agent": true,
+   "seeds": {
+    "1": 252550.64,
+    "2": 249760.8,
+    "3": 204808.18
+   },
+   "average": 235706.54,
+   "vs_fixed": 2.9760096107966,
+   "of_best_known": 0.5248494167869168,
+   "cost_per_run": 2.5054863333333333,
+   "hours_per_run": 9.837222222222222,
+   "runs": [
+    "20261214-093424-agent-qwen3.8-flash-s1-w156",
+    "20261214-093425-agent-qwen3.8-flash-s2-w156",
+    "20261214-093426-agent-qwen3.8-flash-s3-w156"
+   ]
+  },
+  {
+   "model": "deepseek/deepseek-v4-flash",
+   "agent": true,
+   "seeds": {
+    "1": 214349.75,
+    "2": 220233.35,
+    "3": 196080.16
+   },
+   "average": 210221.08666666667,
+   "vs_fixed": 2.6634528044990318,
+   "of_best_known": 0.4688892984850797,
+   "cost_per_run": 2.3151546666666665,
+   "hours_per_run": 10.612962962962962,
+   "runs": [
+    "20261214-093420-agent-deepseek-v4-flash-s1-w156",
+    "20261214-093421-agent-deepseek-v4-flash-s2-w156",
+    "20261214-093422-agent-deepseek-v4-flash-s3-w156"
+   ]
+  },
+  {
+   "model": "minimax/minimax-m3.1-flash",
+   "agent": true,
+   "seeds": {
+    "1": 191370.72,
+    "2": 201168.21,
+    "3": 143087.76
+   },
+   "average": 178542.22999999998,
+   "vs_fixed": 2.248754256093604,
+   "of_best_known": 0.39716196000180376,
+   "cost_per_run": 1.6544203333333334,
+   "hours_per_run": 2.612314814814815,
+   "runs": [
+    "20261213-143721-agent-minimax-m3.1-flash-s1-w156",
+    "20261213-143723-agent-minimax-m3.1-flash-s2-w156",
+    "20261213-143724-agent-minimax-m3.1-flash-s3-w156"
+   ]
+  },
+  {
+   "model": "z-ai/glm-5.3-flash",
+   "agent": true,
+   "seeds": {
+    "1": 173757.94,
+    "2": 166379.95,
+    "3": 150949.65
+   },
+   "average": 163695.84666666668,
+   "vs_fixed": 2.0712418902028698,
+   "of_best_known": 0.3648418175169738,
+   "cost_per_run": 0.6268823333333334,
+   "hours_per_run": 0.7394444444444445,
+   "runs": [
+    "20261213-143727-agent-glm-5.3-flash-s1-w156",
+    "20261213-143728-agent-glm-5.3-flash-s2-w156",
+    "20261213-143729-agent-glm-5.3-flash-s3-w156"
+   ]
+  },
+  {
+   "model": "anthropic/claude-haiku-5.5",
+   "agent": true,
+   "seeds": {
+    "1": 109260.9,
+    "2": 174162.07,
+    "3": 121934.35
+   },
+   "average": 135119.10666666666,
+   "vs_fixed": 1.7182140219415991,
+   "of_best_known": 0.3021491120511433,
+   "cost_per_run": 0.8129733333333333,
+   "hours_per_run": 0.923425925925926,
+   "runs": [
+    "20261213-143716-agent-claude-haiku-5.5-s1-w156",
+    "20261213-143717-agent-claude-haiku-5.5-s2-w156",
+    "20261213-143718-agent-claude-haiku-5.5-s3-w156"
+   ]
+  },
+  {
+   "model": "baseline: fixed",
+   "agent": false,
+   "seeds": {
+    "1": 85622.43,
+    "2": 79765.64,
+    "3": 71931.65
+   },
+   "average": 79106.57333333332,
+   "vs_fixed": 1.0,
+   "of_best_known": 0.17622501921689424,
+   "cost_per_run": null,
+   "hours_per_run": null,
+   "runs": [
+    "20261220-014340-baseline-fixed-s1",
+    "20261220-014343-baseline-fixed-s2",
+    "20261220-014347-baseline-fixed-s3"
+   ]
+  },
+  {
+   "model": "baseline: nothing",
+   "agent": false,
+   "seeds": {
+    "1": 45000.0,
+    "2": 45000.0,
+    "3": 45000.0
+   },
+   "average": 45000.0,
+   "vs_fixed": 0.571769928287217,
+   "of_best_known": 0.10049845987345989,
+   "cost_per_run": null,
+   "hours_per_run": null,
+   "runs": [
+    "20261220-014351-baseline-nothing-s1",
+    "20261220-014354-baseline-nothing-s2",
+    "20261220-014357-baseline-nothing-s3"
+   ]
+  }
+ ]
+}

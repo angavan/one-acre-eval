@@ -1,0 +1,66 @@
+{
+  "name": "agent-minimax-m3.1-flash",
+  "seed": 1,
+  "weeks_played": 156,
+  "stop_reason": "finished",
+  "start_net_worth": 45000.0,
+  "final_net_worth": 191370.72,
+  "gain": 146370.72,
+  "breakdown": {
+    "cash": 13513.38,
+    "fund": 72830.94,
+    "land": 20935.34,
+    "animals": 4890.0,
+    "trees": 10235.06,
+    "equipment": 12233.07,
+    "inventory": 56732.93,
+    "owed_to_you": 0,
+    "total": 191370.72
+  },
+  "checkpoints": [
+    {
+      "year": 1,
+      "week": 52,
+      "net_worth": 93990.17,
+      "revenue": 77579.03,
+      "spending": 98949.52,
+      "operating_profit": -21370.49,
+      "net_worth_change": 48990.17
+    },
+    {
+      "year": 2,
+      "week": 104,
+      "net_worth": 136058.78,
+      "revenue": 71678.29,
+      "spending": 53418.14,
+      "operating_profit": 18260.15,
+      "net_worth_change": 42068.61,
+      "profit_vs_year1": 39630.64
+    },
+    {
+      "year": 3,
+      "week": 156,
+      "net_worth": 191370.72,
+      "revenue": 82639.54,
+      "spending": 19073.76,
+      "operating_profit": 63565.78,
+      "net_worth_change": 55311.94,
+      "profit_vs_year1": 84936.27
+    }
+  ],
+  "started_at": 1797190642,
+  "ended_at": 1797200614,
+  "seconds": 9971,
+  "agent_model": "minimax/minimax-m3.1-flash",
+  "cost": {
+    "characters": 0.140865,
+    "agent": 1.598393
+  },
+  "cost_total": 1.739257,
+  "llm_calls": {
+    "characters": 1015,
+    "agent": 1856
+  },
+  "tool_calls": 4052,
+  "budget": 3.0
+}

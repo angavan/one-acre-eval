@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>One Acre · home</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --wood:#7a4f2c; --wood2:#5e3b20; --paper:#fbf6ea; --paper2:#f3ead3; --ink:#3a2a1e; --dim:#8a7558; --line:#e3d5b4;
+          --good:#2f7a3a; --bad:#b0412e; --gold:#f2c94c; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#2b3a22 radial-gradient(ellipse at top, #3f5a2c 0%, #23301c 70%) fixed; color:var(--ink);
+         font:14px/1.45 "Trebuchet MS", system-ui, sans-serif; min-height:100vh; }
+  header { display:flex; align-items:baseline; gap:16px; padding:22px 28px 10px; color:#f6eedb; }
+  header h1 { margin:0; font:bold 24px Consolas, monospace; letter-spacing:5px; }
+  header .sub { opacity:.75; }
+  header .right { margin-left:auto; font-size:12.5px; opacity:.7; }
+  main { max-width:1220px; margin:0 auto; padding:6px 22px 110px; }
+  h2 { color:#f6eedb; font:bold 13px Consolas, monospace; letter-spacing:3px; text-transform:uppercase; margin:22px 4px 10px; display:flex; gap:12px; align-items:center; }
+  .paper { background:var(--paper); border-radius:12px; box-shadow:0 5px 0 #c9b48a, 0 10px 24px #0006; padding:14px 16px; margin-bottom:14px; }
+  button, .btn { background:var(--paper2); color:var(--ink); border:none; border-radius:7px; padding:6px 11px; cursor:pointer;
+                 font:bold 12.5px "Trebuchet MS", sans-serif; box-shadow:0 3px 0 #cdb98e; text-decoration:none; display:inline-block; white-space:nowrap; }
+  button:active, .btn:active { transform:translateY(2px); box-shadow:0 1px 0 #cdb98e; }
+  .btn.primary, button.primary { background:var(--gold); box-shadow:0 3px 0 #b8891c; }
+  button:disabled { opacity:.45; cursor:not-allowed; }
+  .muted { color:var(--dim); } .good { color:var(--good); } .bad { color:var(--bad); }
+  .tag { font-size:11px; font-weight:bold; border-radius:9px; padding:1px 8px; background:var(--paper2); color:var(--dim); vertical-align:middle; }
+  .tag.custom { background:#e8dcf8; color:#5a3c8a; } .tag.old { background:#eee; color:#888; }
+  .tag.live { background:#ffe1dc; color:#b0412e; } .tag.live::before { content:"● "; animation:pulse 1.6s infinite; }
+  @keyframes pulse { 50% { opacity:.3; } }
+  /* batches of runs */
+  .batch h3 { margin:0 0 2px; font-size:17px; display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .batch .meta { color:var(--dim); font-size:12.5px; margin-bottom:8px; }
+  table { width:100%; border-collapse:collapse; }
+  .batch table { table-layout:fixed; }
+  .batch th:nth-child(1) { width:34px; } .batch th:nth-child(2) { width:96px; } .batch th:nth-child(3) { width:165px; }
+  .batch th:nth-child(4) { width:186px; } .batch th:nth-child(5) { width:118px; } .batch th:nth-child(6) { width:auto; }
+  .batch th:nth-child(7) { width:66px; } .batch th:nth-child(8) { width:96px; } .batch th:nth-child(9) { width:190px; }
+  .items { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  th { text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:.8px; color:var(--dim); font-weight:bold; padding:4px 8px; border-bottom:2px solid var(--line); }
+  td { padding:8px; border-bottom:1px solid var(--line); vertical-align:middle; }
+  tr:last-child td { border-bottom:none; }
+  tr.ticked td { background:#fff3c8; }
+  td.num { font:bold 15px Consolas, monospace; white-space:nowrap; }
+  td .small { font:12px "Trebuchet MS", sans-serif; color:var(--dim); }
+  input[type=checkbox] { width:17px; height:17px; accent-color:#c8961c; cursor:pointer; }
+  .split { display:flex; gap:2px; width:170px; height:12px; }
+  .split i { display:block; height:100%; border-radius:2px; }
+  .items { font-size:12.5px; } .items b { font-weight:bold; }
+  .acts { white-space:nowrap; text-align:right; } .acts .btn { margin-left:4px; }
+  .prog { height:8px; background:var(--line); border-radius:5px; overflow:hidden; width:130px; display:inline-block; vertical-align:middle; }
+  .prog div { height:100%; background:#d8962c; border-radius:5px; }
+  .toggle { font:12.5px "Trebuchet MS", sans-serif; letter-spacing:0; text-transform:none; color:#e8dfc8; display:flex; gap:6px; align-items:center; cursor:pointer; }
+  .empty { color:var(--dim); text-align:center; padding:18px; }
+  /* compare bar and compare screen */
+  #bar { position:fixed; left:50%; bottom:18px; transform:translateX(-50%); background:#3d2b1c; color:#f6eedb; border-radius:12px;
+         padding:10px 14px; display:none; gap:12px; align-items:center; box-shadow:0 8px 24px #000a; z-index:9; }
+  #bar.on { display:flex; }
+  #bar button { background:#f6eedb; }
+  #compare, #newrun, #settings { display:none; }
+  body.comparing #compare, body.v-new #newrun, body.v-settings #settings { display:block; }
+  body.comparing #list, body.v-new #list, body.v-settings #list { display:none; }
+  nav { display:flex; gap:6px; margin-left:18px; }
+  nav a { color:#f6eedb; text-decoration:none; padding:5px 12px; border-radius:8px; font-weight:bold; font-size:13.5px; opacity:.75; }
+  nav a:hover { opacity:1; background:#ffffff18; }
+  nav a.on { opacity:1; background:#f6eedb; color:#3d2b1c; }
+  .grid2 { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:14px; align-items:start; }
+  @media (max-width:900px) { .grid2 { grid-template-columns:1fr; } }
+  .chipbar { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:0 0 12px; }
+  .chip { display:inline-flex; align-items:center; gap:6px; font:bold 12.5px "Trebuchet MS", sans-serif; padding:5px 11px; border-radius:999px; border:none; background:var(--paper); color:var(--ink); cursor:pointer; box-shadow:0 2px 0 #c9b48a; }
+  .chip i { display:inline-block; width:10px; height:10px; border-radius:3px; }
+  .chip.off { opacity:.45; text-decoration:line-through; } .chip.off i { background:#d9ccb0 !important; }
+  .chip.ghost { background:transparent; color:#f6eedb; box-shadow:none; text-decoration:underline; }
+  .chipbar > .muted { color:#e6dcc4; }
+  .scat2 { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:14px; }
+  .scat2 .paper { margin-bottom:0; } .scat2 { margin-bottom:14px; }
+  @media (max-width:900px) { .scat2 { grid-template-columns:1fr; } }
+  .paper h3 { margin:0 0 8px; font-size:16px; }
+  .hint { color:var(--dim); font-size:12.5px; margin:0 0 10px; }
+  .models { display:flex; flex-direction:column; gap:6px; }
+  .model { display:grid; grid-template-columns:22px 1fr auto; gap:8px; align-items:center; padding:8px 10px; border-radius:9px;
+           background:var(--paper2); cursor:pointer; border:2px solid transparent; }
+  .model.on { border-color:#c8961c; background:#fff3c8; }
+  .model.locked { opacity:.55; cursor:not-allowed; }
+  .model .nm { font-weight:bold; } .model .px { font-size:12px; color:var(--dim); }
+  .model .past { font-size:12px; text-align:right; color:var(--dim); white-space:nowrap; }
+  .seedpick { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
+  .seedpick label { background:var(--paper2); border-radius:8px; padding:5px 10px; cursor:pointer; font-weight:bold; font-size:13px; user-select:none; }
+  .seedpick label.on { background:#3d2b1c; color:#f6eedb; }
+  .seedpick input { display:none; }
+  .seedcard { border-top:1px solid var(--line); padding:8px 0; font-size:13px; }
+  .seedcard b { font-size:14px; } .seedcard div { margin:2px 0 0 2px; }
+  .kind { font-size:11px; font-weight:bold; border-radius:9px; padding:1px 8px; margin-left:6px; }
+  .kind.easier { background:#dff0d6; color:#2f6a2a; } .kind.harder { background:#f8dcd4; color:#9a3a22; } .kind.average { background:var(--paper2); color:var(--dim); }
+  .field { display:flex; align-items:center; gap:10px; margin:8px 0; flex-wrap:wrap; }
+  .field label { min-width:150px; font-weight:bold; font-size:13px; }
+  .field input[type=number], .field select { padding:6px 8px; border-radius:7px; border:1px solid var(--line); background:#fff; font:14px "Trebuchet MS", sans-serif; width:110px; }
+  .field .note { font-size:12px; color:var(--dim); }
+  .estimate { background:var(--paper2); border-radius:9px; padding:10px 12px; margin:10px 0; font-size:13.5px; }
+  .msg { margin-top:10px; font-size:13.5px; } .msg.err { color:var(--bad); } .msg.ok { color:var(--good); }
+  .trader { border-top:1px solid var(--line); padding:10px 0; }
+  .trader .top { display:flex; gap:10px; align-items:center; margin-bottom:6px; }
+  .trader input[type=text] { flex:1; padding:6px 8px; border-radius:7px; border:1px solid var(--line); font:bold 14px "Trebuchet MS", sans-serif; }
+  .trader textarea { width:100%; min-height:52px; padding:6px 8px; border-radius:7px; border:1px solid var(--line); font:13px/1.4 "Trebuchet MS", sans-serif; resize:vertical; }
+  .changed { outline:2px solid #c8961c; background:#fffbea !important; }
+  .trader .lab { font-size:11px; color:var(--dim); text-transform:uppercase; letter-spacing:.8px; margin:4px 0 2px; }
+  .launch { font-size:13px; padding:6px 0; }
+  .cmp th { font-size:12px; text-transform:none; letter-spacing:0; color:var(--ink); }
+  .cmp td, .cmp th { border-bottom:1px solid var(--line); }
+  .cmp tbody th { color:var(--dim); font-weight:normal; width:180px; }
+  .cmp .best { background:#e5f3dd; border-radius:6px; }
+  .tablewrap { overflow-x:auto; }
+  .cmp { table-layout:fixed; width:100%; min-width:calc(190px + var(--cols) * 170px); }
+  .cmp td, .cmp th { overflow-wrap:anywhere; vertical-align:top; padding:9px 10px; }
+  .cmp thead th { font-size:14px; }
+  .cmp tbody th { width:190px; }
+  .cmp .items { white-space:normal; overflow:visible; font-size:12.5px; line-height:1.55; }
+  .cmp .big { font-size:17px; font-weight:bold; padding:1px 4px; }
+  .cmp .legendrow td { padding-top:0; }
+  .dot { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:6px; }
+  .small { font-size:12px; }
+  .split.wide { width:100%; height:14px; }
+  a.btn.small { padding:3px 8px; font-size:12px; margin:0 3px 4px 0; display:inline-block; }
+  .warnbox { background:#fff3c8; }
+  .cmpbox { display:flex; gap:14px; align-items:center; flex-wrap:wrap; }
+  .cmpbox .who { flex:1; min-width:280px; font-size:13px; color:var(--dim); line-height:1.6; }
+  .cmpbox .who b { color:var(--ink); }
+  .cmpbox .btn { font-size:14.5px; padding:9px 15px; text-transform:none; letter-spacing:0; }
+  .halfdone { color:#a5641c; }
+  .gleg { cursor:default; }
+  .hchart { display:flex; flex-direction:column; gap:8px; margin-top:10px; }
+  .hrow { display:grid; grid-template-columns:190px 1fr 110px; gap:12px; align-items:center; font-size:13.5px; }
+  .hlab { font-weight:bold; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .hlab i { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:6px; }
+  .hstack { display:flex; gap:2px; height:22px; border-radius:4px; overflow:hidden; }
+  .hstack span { display:block; min-width:2px; }
+  .hval { white-space:nowrap; }
+  .legend { display:flex; gap:12px; flex-wrap:wrap; font-size:12px; color:var(--ink); margin:6px 0 2px; }
+  .legend i { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:5px; vertical-align:-1px; }
+  #tip { position:fixed; pointer-events:none; background:#3d2b1c; color:#f6eedb; font-size:12.5px; padding:6px 9px; border-radius:7px; display:none; z-index:20; white-space:pre; box-shadow:0 4px 12px #0007; }
+  svg text { font:11px "Trebuchet MS", sans-serif; fill:#8a7558; }
+  .chartwrap { position:relative; }
+</style></head>
+<body>
+<header><h1>ONE ACRE</h1><nav id="nav"><a href="#" data-v="runs">Runs</a><a href="#compareall" data-v="compareall">📊 Compare</a><a href="#new" data-v="new">▶ New run</a><a href="#settings" data-v="settings">⚙ Settings</a></nav><span class="right" id="updated"></span></header>
+<main>
+  <div id="list">
+    <div id="liveBox"></div>
+    <div id="cmpBox"></div>
+    <h2>Past runs <label class="toggle"><input type="checkbox" id="showAll"> show short test runs and old rules</label></h2>
+    <div id="past"><div class="paper empty">Reading the runs…</div></div>
+  </div>
+  <div id="compare"></div>
+  <div id="newrun"></div>
+  <div id="settings"></div>
+</main>
+<div id="bar"><span id="barText"></span><button id="barClear">Clear</button><button id="barReport" data-tip="Charts of net worth, money and hours, plus a strategy review of each run">📄 Full report</button><button class="primary" id="barGo">📊 Compare ticked runs</button></div>
+<div id="tip"></div>
+<script>
+// ------------------------------------------------------------ helpers
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const money = x => x == null ? "—" : (x < 0 ? "-$" : "$") + Math.abs(Math.round(x)).toLocaleString();
+const kmoney = x => x == null ? "—" : Math.abs(x) >= 1000 ? (x < 0 ? "-$" : "$") + Math.round(Math.abs(x) / 1000) + "k" : money(x);
+const signed = x => x == null ? "—" : (x >= 0 ? "+" : "") + kmoney(x);
+const nice = s => String(s || "").replace(/_/g, " ").replace(/^./, c => c.toUpperCase());
+const dur = s => s == null ? "—" : s < 90 ? Math.round(s) + " s" : s < 3600 ? Math.round(s / 60) + " min" : Math.floor(s / 3600) + " h " + Math.round(s % 3600 / 60) + " min";
+const when = ts => ts ? new Date(ts * 1000).toLocaleString([], { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "";
+// where the farm's value sits: a fixed colour per part (validated categorical order), the same in every view
+const PARTS = [["fund", "Money fund"], ["cash", "Cash"], ["land", "Land"], ["equipment", "Equipment"], ["animals", "Animals"],
+               ["trees", "Trees"], ["inventory", "Stock"], ["owed_to_you", "Owed to you"]];
+const PCOL = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"];
+const SERIES = PCOL;                                   // the runs in a comparison use the same order
+const START = 45000;
+const tip = $("tip");
+function showTip(e, text) { tip.textContent = text; tip.style.display = "block";
+  tip.style.left = Math.min(innerWidth - tip.offsetWidth - 10, e.clientX + 14) + "px"; tip.style.top = (e.clientY + 14) + "px"; }
+document.addEventListener("mouseover", e => { const t = e.target.closest("[data-tip]"); if (!t) tip.style.display = "none"; });
+document.addEventListener("mousemove", e => { const t = e.target.closest("[data-tip]"); if (t) showTip(e, t.dataset.tip); });
+
+let RUNS = [], LAUNCHES = [], ticked = new Set(JSON.parse(sessionStorage.getItem("oneacre.ticked") || "[]"));
+$("showAll").checked = localStorage.getItem("oneacre.showAll") === "1";
+$("showAll").onchange = () => { localStorage.setItem("oneacre.showAll", $("showAll").checked ? "1" : "0"); render(); };
+
+// ------------------------------------------------------------ pieces
+function splitBar(r) {
+  const b = (r.end || {}).breakdown; if (!b) return '<span class="muted">—</span>';
+  const tot = PARTS.reduce((s, [k]) => s + Math.max(0, b[k] || 0), 0) || 1;
+  const lines = PARTS.filter(([k]) => (b[k] || 0) > 0).map(([k, l]) => `${l}: ${money(b[k])} (${Math.round(b[k] / tot * 100)}%)`).join("\n");
+  return `<div class="split" data-tip="Where the final ${money(b.total)} sits\n${esc(lines)}">` +
+    PARTS.map(([k], i) => (b[k] || 0) > 0 ? `<i style="flex:${b[k] / tot};background:${PCOL[i]}"></i>` : "").join("") + "</div>";
+}
+const isTest = r => r.kind !== "agent" || r.tag === "old rules" || (r.weeks && r.weeks < 156);
+function nwCell(r) {
+  if (r.end) { const g = r.end.gain, x = r.start_nw ? r.end.final_net_worth / r.start_nw : null;
+    return `<td class="num">${kmoney(r.end.final_net_worth)} <span class="${g >= 0 ? "good" : "bad"}">${signed(g)}</span>
+            <div class="small">from ${kmoney(r.start_nw)}${x ? " · ×" + x.toFixed(1) : ""}</div></td>`; }
+  const what = r.status === "live" ? "so far" : r.status === "crashed" ? `crashed at week ${r.week} of ${r.weeks}` : `cut off at week ${r.week} of ${r.weeks}`;
+  return `<td class="num">${kmoney(r.now_nw)}<div class="small ${r.status === "live" ? "" : "halfdone"}" ${r.problem ? `data-tip="${esc("Why: " + r.problem)}"` : ""}>${what}${r.problem ? " ⓘ" : ""}</div></td>`;
+}
+function vsCell(r) {
+  if (r.fixed == null || !r.end) return '<td class="muted">—</td>';
+  const d = r.end.final_net_worth - r.fixed;
+  return `<td class="num ${d >= 0 ? "good" : "bad"}" data-tip="The simple fixed strategy ends this seed at ${money(r.fixed)}">${d >= 0 ? "▲" : "▼"} ${kmoney(Math.abs(d))}</td>`;
+}
+function itemsCell(r) {
+  if (!r.top_items.length) return '<td class="muted items">no sales</td>';
+  return `<td class="items" data-tip="All sales: ${money(r.sales_total)}">${r.top_items.map(([k, v]) => `<b>${esc(nice(k))}</b> ${kmoney(v)}`).join("<br>")}</td>`;
+}
+function tagHtml(r) {
+  if (r.status === "live") return '<span class="tag live">live</span>';
+  if (r.tag === "custom") return `<span class="tag custom" data-tip="${esc("Changed settings (only compared with runs on the same settings):\n" + describeChanges(r.custom))}">custom</span>`;
+  if (r.tag === "old rules") return '<span class="tag old" title="played under earlier rules (different starting money)">old rules</span>';
+  return "";
+}
+function canTick(r) {
+  if (!r.end) return false;                               // only finished runs give a fair result
+  const first = RUNS.find(o => ticked.has(o.run));
+  return !first || first.run === r.run || first.settings_id === r.settings_id;
+}
+// a newer run of the same model and seed (playing or finished) already takes this one's place
+const replaced = r => RUNS.some(o => o.model === r.model && o.seed === r.seed && o.weeks === r.weeks && o.started > r.started && o.status !== "stopped" && o.status !== "crashed");
+function row(r) {
+  const tickable = canTick(r), on = ticked.has(r.run);
+  const why = !r.end && r.status === "live" ? "still playing" : !r.end ? "didn't finish, so it can't be compared: continue it or play it again" : !tickable ? "played under different settings: only runs with the same settings can be compared" : "tick to compare";
+  const story = r.end ? `<a class="btn" href="/view/${r.run}/#story" title="the run told month by month, with its big moments">📖 Story</a>
+                         <a class="btn" href="/view/${r.run}/#explore" title="week by week, at your own pace">🔍 Explore</a>`
+                      : `<a class="btn" href="/run/${r.run}/" title="the farm as far as it got">🔍 Explore</a>` + (r.status === "live" || replaced(r) ? "" :
+                        r.resumable ? `<button class="primary" data-resume="${r.run}" data-tip="Pick up from the last week it finished, with its money spent so far">▶ Continue</button>`
+                                    : `<button data-again="${r.run}" data-tip="This run didn't save its weeks (it's from before Dec 14), so it starts over from week 1">↻ Play again</button>`);
+  return `<tr class="${on ? "ticked" : ""}">
+    <td><input type="checkbox" data-run="${r.run}" ${on ? "checked" : ""} ${tickable ? "" : "disabled"} title="${esc(why)}"></td>
+    <td><b>Seed ${r.seed ?? "?"}</b> ${tagHtml(r)}<div class="small muted">${r.weeks || "?"} weeks</div></td>
+    ${nwCell(r)}<td>${splitBar(r)}</td>${vsCell(r)}${itemsCell(r)}
+    <td class="num" style="font-size:13px">${r.cost != null ? "$" + r.cost.toFixed(2) : "—"}</td>
+    <td style="white-space:nowrap">${dur(r.seconds)}</td>
+    <td class="acts">${story}</td></tr>`;
+}
+function batches(list) {
+  const by = new Map();
+  for (const r of list) { if (!by.has(r.batch)) by.set(r.batch, []); by.get(r.batch).push(r); }
+  return [...by.values()].map(rs => rs.sort((a, b) => (a.seed ?? 0) - (b.seed ?? 0)));
+}
+function batchCard(rs) {
+  const r0 = rs[0], done = rs.filter(r => r.end), avg = xs => xs.reduce((s, x) => s + x, 0) / Math.max(1, xs.length);
+  const vs = done.filter(r => r.fixed != null);
+  const part = done.length < rs.length ? ` <span class="halfdone">(${done.length} of ${rs.length} seeds finished)</span>` : "";
+  const head = done.length ? `average <b>${kmoney(avg(done.map(r => r.end.final_net_worth)))}</b>${part}` +
+    (vs.length ? ` · <span class="${avg(vs.map(r => r.end.final_net_worth - r.fixed)) >= 0 ? "good" : "bad"}">${signed(avg(vs.map(r => r.end.final_net_worth - r.fixed)))} vs the simple strategy</span>` : "") : "";
+  const all = rs.filter(r => !ticked.has(r.run) && canTick(r));
+  return `<div class="paper batch"><h3>${esc(r0.label)} <span class="muted" style="font-size:13px;font-weight:normal">${when(r0.started)}</span>
+      ${rs.length > 1 ? `<span style="margin-left:auto;font-size:12.5px;font-weight:normal">${head || '<span class="halfdone">no seed finished yet</span>'}</span>` : ""}
+      ${done.length ? `<a class="btn" href="/report?runs=${done.map(r => r.run).join(",")}" data-tip="Charts and a strategy review of this model's finished seeds">📄 Report</a>` : ""}</h3>
+    <div class="meta">${rs.length} seed${rs.length > 1 ? "s" : ""}${r0.standin ? " · scripted traders (no character AI)" : r0.chars ? " · traders played by " + esc(String(r0.chars).split("/").pop()) : ""}${r0.budget ? " · budget $" + r0.budget : ""}
+      ${rs.length > 1 && all.length ? ` · <a href="#" data-tickall="${r0.batch}" style="color:inherit">tick all seeds</a>` : ""}
+      ${rs.length > 1 ? ` · <a href="/mosaic?run=${r0.run}" style="color:inherit">▦ all seeds side by side</a>` : ""}</div>
+    <table><thead><tr><th></th><th>Seed</th><th>Net worth</th><th>Where it sits</th><th>vs simple strategy</th><th>Top sellers</th><th>AI cost</th><th>Time</th><th></th></tr></thead>
+    <tbody>${rs.map(row).join("")}</tbody></table></div>`;
+}
+function liveCard(rs) {
+  const r0 = rs[0];
+  return `<div class="paper batch"><h3>${esc(r0.label)} <span class="tag live">live</span>
+      <span style="margin-left:auto"><a class="btn primary" href="/mosaic?run=${r0.run}">▦ All seeds (mosaic)</a></span></h3>
+    <div class="meta">started ${when(r0.started)}${r0.standin ? " · scripted traders" : ""}</div>
+    <table><tbody>${rs.map(r => `<tr><td><b>Seed ${r.seed}</b></td>
+      <td><span class="prog"><div style="width:${Math.round(100 * (r.week || 0) / (r.weeks || 156))}%"></div></span> <span class="muted" style="white-space:nowrap">week ${r.week || 0} of ${r.weeks}</span></td>
+      <td class="num">${kmoney(r.now_nw)} <span class="small">net worth</span></td>
+      <td class="muted">${r.status === "live" ? "running for " + dur(r.seconds) : r.end ? "finished" : "stopped"}</td>
+      <td class="acts"><a class="btn" href="/run/${r.run}/">Watch this seed</a></td></tr>`).join("")}</tbody></table></div>`;
+}
+
+// ------------------------------------------------------------ the list
+function render() {
+  const live = batches(RUNS.filter(r => r.status === "live")).map(rs => RUNS.filter(o => o.batch === rs[0].batch).sort((a, b) => a.seed - b.seed));
+  const starting = LAUNCHES.filter(l => l.problem || (l.running && !RUNS.some(r => r.status === "live" && r.model === l.model && r.started >= l.started - 5)));
+  const notes = starting.map(l => `<div class="launch ${l.problem ? "bad" : "muted"}">${l.problem ? "⚠ " : "⏳ "}${esc(l.model.split("/").pop())}, seed${l.seeds.length > 1 ? "s" : ""} ${l.seeds.join(", ")}: ${l.problem ? esc(l.problem) : "starting…"}</div>`).join("");
+  $("liveBox").innerHTML = live.length || notes ? `<h2>Live now</h2>${notes ? `<div class="paper">${notes}</div>` : ""}${live.map(liveCard).join("")}` : "";
+  const shown = RUNS.filter(r => r.status !== "live" && !live.some(rs => rs[0].batch === r.batch) && ($("showAll").checked || !isTest(r)));
+  $("past").innerHTML = shown.length ? batches(shown).map(batchCard).join("") : '<div class="paper empty">No finished runs yet.</div>';
+  $("cmpBox").innerHTML = comparePanel();
+  for (const b of document.querySelectorAll("[data-resume]")) b.onclick = async () => { b.disabled = true; b.textContent = "starting…";
+    const res = await post("/api/resume", { run: b.dataset.resume }); b.textContent = res.ok ? "✓ continuing" : "⚠ " + res.error; setTimeout(load, 1500); };
+  for (const b of document.querySelectorAll("[data-again]")) b.onclick = async () => { const r = RUNS.find(o => o.run === b.dataset.again);
+    b.disabled = true; b.textContent = "starting…";
+    const res = await post("/api/start", { model: r.model, seeds: [r.seed], weeks: r.weeks, budget: r.budget });
+    b.textContent = res.ok ? "✓ started" : "⚠ " + res.error; setTimeout(load, 1500); };
+  for (const c of document.querySelectorAll("input[data-run]")) c.onchange = () => { c.checked ? ticked.add(c.dataset.run) : ticked.delete(c.dataset.run); saveTicks(); render(); };
+  for (const a of document.querySelectorAll("[data-tickall]")) a.onclick = e => { e.preventDefault();
+    RUNS.filter(r => r.batch === a.dataset.tickall && canTick(r)).forEach(r => ticked.add(r.run)); saveTicks(); render(); };
+  const n = [...ticked].filter(k => RUNS.some(r => r.run === k)).length;
+  $("bar").classList.toggle("on", n > 0 && !document.body.classList.contains("comparing"));
+  $("barText").textContent = n === 1 ? "1 run ticked · tick one more to compare" : `${n} runs ticked`;
+  $("barGo").disabled = n < 2;
+  $("barReport").disabled = n < 1;
+}
+// The newest finished standard run of each model on each seed: what "compare all models" uses.
+function latestFinished() {
+  const best = new Map();
+  for (const r of RUNS) {
+    if (!r.end || r.kind !== "agent" || r.tag !== "standard" || r.weeks !== 156 || r.standin) continue;
+    const k = r.model + "|" + r.seed, o = best.get(k);
+    if (!o || r.started > o.started) best.set(k, r);
+  }
+  return [...best.values()];
+}
+function comparePanel() {
+  const rs = latestFinished();
+  const models = [...new Set(rs.map(r => r.label))];
+  if (models.length < 1) return "";
+  const live = new Set(RUNS.filter(r => r.status === "live").map(r => r.label + "|" + r.seed));
+  const who = models.map(m => { const seeds = rs.filter(r => r.label === m).map(r => r.seed).sort((a, b) => a - b);
+    const playing = [1, 2, 3].filter(s => !seeds.includes(s) && live.has(m + "|" + s));
+    return `<b>${esc(m)}</b> ${seeds.length < 3 ? `<span class="halfdone">seed${seeds.length > 1 ? "s" : ""} ${seeds.join(", ")}${playing.length ? ` (seed ${playing.join(", ")} still playing)` : ""}</span>` : "3 seeds"}`; }).join(" · ");
+  const names = rs.map(r => r.run).join(",");
+  return `<h2>Compare models</h2><div class="paper cmpbox">
+    <div class="who">Each model's newest finished run on each seed, under the standard rules:<br>${who}</div>
+    ${models.length > 1 ? `<a class="btn primary" href="#compare=${names}">📊 Compare all ${models.length} models</a>` : ""}
+    <a class="btn" href="/report?runs=${names}" data-tip="Charts of net worth, money and hours, plus a strategy review of each run">📄 Full report</a></div>
+    <p class="muted small" style="margin:-6px 2px 14px">To compare just some runs, tick them in the list below.</p>`;
+}
+function saveTicks() { sessionStorage.setItem("oneacre.ticked", JSON.stringify([...ticked])); }
+$("barClear").onclick = () => { ticked.clear(); saveTicks(); render(); };
+$("barGo").onclick = () => { location.hash = "compare=" + [...ticked].join(","); };
+$("barReport").onclick = () => { location.href = "/report?runs=" + [...ticked].join(","); };
+
+// ------------------------------------------------------------ the comparison: key results side by side
+// ------------------------------------------------------------ comparing: one line and one column per model
+const HOURS = [["care", "Daily care", "feeding and tending the animals, crops and buildings every week"], ["harvesting", "Harvesting", ""],
+               ["planting", "Planting", ""], ["selling", "Selling and deliveries", ""], ["clearing", "Clearing plots", ""],
+               ["setup", "Setting up animals and trees", ""], ["other", "Other jobs", ""], ["unused", "Not used", "hours the crew had free"]];
+const HCOL = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#d9ccb0"];
+const GREY = "#b9ae9c";
+let cmpOff = new Set(JSON.parse(sessionStorage.getItem("oneacre.cmpOff") || "[]"));   // models hidden on the compare page
+const mean = xs => { const ok = xs.filter(v => v != null); return ok.length ? ok.reduce((a, b) => a + b, 0) / ok.length : null; };
+function groupRuns(rs) {
+  const by = new Map();
+  for (const r of rs) { if (!by.has(r.label)) by.set(r.label, []); by.get(r.label).push(r); }
+  const gs = [...by.entries()].map(([label, runs]) => {
+    runs.sort((a, b) => a.seed - b.seed);
+    const weeks = Math.max(...runs.map(r => r.nw.length));
+    const avg = [], lo = [], hi = [];
+    for (let w = 0; w < weeks; w++) { const v = runs.map(r => r.nw[w]).filter(x => x != null);
+      avg.push(mean(v)); lo.push(Math.min(...v)); hi.push(Math.max(...v)); }
+    const fin = runs.map(r => r.end ? r.end.final_net_worth : r.now_nw);
+    return { label, runs, avg, lo, hi, fin, final: mean(fin) };
+  });
+  gs.sort((a, b) => b.final - a.final);
+  gs.forEach((g, i) => g.col = i < SERIES.length ? SERIES[i] : GREY);   // the 8 best get a colour, the rest grey
+  return gs;
+}
+function lineChart(gs) {
+  const W = 1120, H = 280, L = 56, R = 200, T = 12, B = 26, weeks = Math.max(...gs.map(g => g.avg.length), 1);
+  const top = Math.max(...gs.flatMap(g => g.hi), 1), min = Math.min(0, ...gs.flatMap(g => g.lo));
+  const step = top > 200000 ? 100000 : top > 80000 ? 50000 : 20000, max = Math.ceil(top / step) * step;
+  const x = i => L + (W - L - R) * i / Math.max(1, weeks - 1), y = v => T + (H - T - B) * (1 - (v - min) / (max - min || 1));
+  const pts = a => a.map((v, j) => x(j).toFixed(1) + "," + y(v).toFixed(1)).join(" ");
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Average net worth over time, by model">`;
+  for (let v = 0; v <= max; v += step) s += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="#e3d5b4" stroke-width="1"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${kmoney(v)}</text>`;
+  for (const yr of [52, 104, 156]) if (yr <= weeks) s += `<text x="${x(yr - 1)}" y="${H - 8}" text-anchor="middle">year ${yr / 52}</text>`;
+  gs.forEach((g, i) => {                                  // the spread between the seeds: shown when the line is hovered
+    if (g.runs.length > 1) s += `<polygon class="band" data-g="${i}" points="${pts(g.hi)} ${pts(g.lo).split(" ").reverse().join(" ")}" fill="${g.col}" opacity="0"/>`;
+  });
+  const under = gs.map((g, i) => i).sort((a, b) => (gs[a].col !== GREY) - (gs[b].col !== GREY));
+  for (const i of under) { const g = gs[i]; s += `<polyline class="gline" data-g="${i}" fill="none" stroke="${g.col}" stroke-width="${g.col === GREY ? 1.6 : 2.5}" stroke-linejoin="round" points="${pts(g.avg)}"/>`; }
+  const ends = gs.map((g, i) => ({ i, y: y(g.avg[g.avg.length - 1] || 0) })).filter(e => gs[e.i].col !== GREY).sort((a, b) => a.y - b.y);
+  for (let k = 1; k < ends.length; k++) ends[k].y = Math.max(ends[k].y, ends[k - 1].y + 15);
+  for (const e of ends) { const g = gs[e.i];
+    s += `<text class="gname" data-g="${e.i}" x="${W - R + 8}" y="${e.y + 4}" style="fill:#3a2a1e;cursor:default">${esc(g.label)} ${kmoney(g.avg[g.avg.length - 1])}</text>`; }
+  s += `<line id="cross" x1="0" x2="0" y1="${T}" y2="${H - B}" stroke="#8a7558" stroke-dasharray="3 3" visibility="hidden"/>`;
+  s += `<rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent" id="hit"/>`;
+  gs.forEach((g, i) => { s += `<polyline class="ghit" data-g="${i}" fill="none" stroke="transparent" stroke-width="14" points="${pts(g.avg)}"/>`; });
+  return { svg: s + "</svg>", x, y, L, R, W, weeks };
+}
+// A scatter of each finished run: something along the bottom (time, cost) against its final net worth.
+// Small dots are single runs; the big ringed dot is the model's average.
+function scatterChart(gs, getX, fmtX, what) {
+  const W = 540, H = 300, L = 56, R = 16, T = 12, B = 34;
+  const pts = gs.flatMap((g, gi) => g.runs.filter(r => r.end && getX(r) != null).map(r => ({ g, gi, r, x: getX(r), y: r.end.final_net_worth })));
+  if (!pts.length) return `<div class="muted small" style="padding:30px 0">No ${what} recorded for these runs.</div>`;
+  const xmax0 = Math.max(...pts.map(p => p.x)) * 1.08 || 1, ytop = Math.max(...pts.map(p => p.y), 1) * 1.04;
+  const ystep = ytop > 200000 ? 100000 : ytop > 80000 ? 50000 : 20000, ymax = Math.ceil(ytop / ystep) * ystep;
+  const raw = xmax0 / 5, mag = 10 ** Math.floor(Math.log10(raw)), xstep = [1, 2, 2.5, 5, 10].map(k => k * mag).find(k => k >= raw);
+  const xmax = Math.ceil(xmax0 / xstep) * xstep;
+  const x = v => L + (W - L - R) * v / xmax, y = v => T + (H - T - B) * (1 - v / ymax);
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Final net worth against ${what}, one dot per run">`;
+  for (let v = 0; v <= ymax; v += ystep) s += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="#e3d5b4"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${kmoney(v)}</text>`;
+  for (let v = 0; v <= xmax + 1e-9; v += xstep) s += `<line x1="${x(v)}" x2="${x(v)}" y1="${T}" y2="${H - B}" stroke="#efe4ca"/><text x="${x(v)}" y="${H - B + 15}" text-anchor="middle">${fmtX(v)}</text>`;
+  s += `<text x="${(L + W - R) / 2}" y="${H - 3}" text-anchor="middle" style="fill:#3a2a1e">${what} per run →</text>`;
+  for (const p of pts) s += `<circle cx="${x(p.x).toFixed(1)}" cy="${y(p.y).toFixed(1)}" r="5" fill="${p.g.col}" opacity="0.75" data-tip="${esc(p.g.label)} · seed ${p.r.seed}\nFinal net worth: ${money(p.y)}\n${what[0].toUpperCase() + what.slice(1)}: ${fmtX(p.x)}"/>`;
+  gs.forEach(g => { const mine = pts.filter(p => p.g === g); if (mine.length < 2) return;
+    const ax = mean(mine.map(p => p.x)), ay = mean(mine.map(p => p.y));
+    s += `<circle cx="${x(ax).toFixed(1)}" cy="${y(ay).toFixed(1)}" r="9" fill="${g.col}" stroke="#fff" stroke-width="2.5" data-tip="${esc(g.label)}, average of ${mine.length} runs\nFinal net worth: ${money(ay)}\n${what[0].toUpperCase() + what.slice(1)}: ${fmtX(ax)}"/>`; });
+  return s + "</svg>";
+}
+function hoursChart(gs) {
+  const rows = gs.map(g => {
+    const per = HOURS.map(([k]) => mean(g.runs.map(r => r.hours ? r.hours[k] || 0 : null)));
+    const tot = mean(g.runs.map(r => r.hours ? r.hours.total : null));
+    if (!tot) return `<div class="hrow"><div class="hlab"><i style="background:${g.col}"></i>${esc(g.label)}</div><div class="muted small">no hours recorded</div><div></div></div>`;
+    const wk = tot / Math.max(...g.runs.map(r => r.nw.length));        // hours the crew had per week
+    const used = tot - per[7];
+    const segs = HOURS.map(([k, l, d], i) => per[i] > 0.5 ? `<span style="flex:${per[i]};background:${HCOL[i]}" data-tip="${esc(g.label)}\n${l}: ${Math.round(per[i] / tot * 100)}% of the crew's time, about ${Math.round(per[i] / tot * wk)} h a week${d ? "\n(" + d + ")" : ""}"></span>` : "").join("");
+    return `<div class="hrow"><div class="hlab"><i style="background:${g.col}"></i>${esc(g.label)}</div><div class="hstack">${segs}</div>
+      <div class="hval"><b>${Math.round(used / tot * 100)}%</b> worked</div></div>`;
+  }).join("");
+  return `<div class="legend">${HOURS.map(([, l], i) => `<span><i style="background:${HCOL[i]}"></i>${l}</span>`).join("")}</div><div class="hchart">${rows}</div>`;
+}
+function avgSplitBar(g) {
+  const ends = g.runs.filter(r => r.end && r.end.breakdown); if (!ends.length) return '<span class="muted">—</span>';
+  const b = {}; for (const [k] of PARTS) b[k] = mean(ends.map(r => r.end.breakdown[k] || 0));
+  const tot = PARTS.reduce((s, [k]) => s + Math.max(0, b[k]), 0) || 1;
+  const lines = PARTS.filter(([k]) => b[k] > 0).map(([k, l]) => `${l}: ${money(b[k])} (${Math.round(b[k] / tot * 100)}%)`).join("\n");
+  return `<div class="split wide" data-tip="${esc(g.label)}, average of ${ends.length} run${ends.length > 1 ? "s" : ""}\n${esc(lines)}">` +
+    PARTS.map(([k], i) => b[k] > 0 ? `<i style="flex:${b[k] / tot};background:${PCOL[i]}"></i>` : "").join("") + "</div>";
+}
+function sumTop(dicts, n = 3) {
+  const t = {}; for (const d of dicts) for (const [k, v] of d) t[k] = (t[k] || 0) + v;
+  return Object.entries(t).sort((a, b) => b[1] - a[1]).slice(0, n).map(([k, v]) => [k, v / dicts.length]);
+}
+function compareView(names) {
+  if (!RUNS.length) { $("compare").innerHTML = '<div class="paper muted">Reading the runs…</div>'; return; }   // not loaded yet
+  const rsAll = names.map(n => RUNS.find(r => r.run === n)).filter(r => r && r.end);   // finished runs only
+  if (rsAll.length < 2) { location.hash = ""; return; }
+  const all = groupRuns(rsAll);
+  const chips = `<div class="chipbar">${all.length > 2 ? `<span class="muted small">${all.length} models, best first · click to hide or show one</span>` : ""}
+    ${all.map((g, i) => `<button class="chip ${cmpOff.has(g.label) ? "off" : ""}" data-chip="${esc(g.label)}"><i style="background:${g.col}"></i>${i + 1}. ${esc(g.label)} <span class="muted">${kmoney(g.final)}</span></button>`).join("")}
+    ${all.length > 3 ? `<button class="chip ghost" id="chipAll">Show all</button><button class="chip ghost" id="chipTop">Top 3 only</button>` : ""}</div>`;
+  const gs = all.filter(g => !cmpOff.has(g.label));
+  const rs = gs.flatMap(g => g.runs);
+  const wire = () => {
+    const redo = () => { sessionStorage.setItem("oneacre.cmpOff", JSON.stringify([...cmpOff])); compareView(names); };
+    $("compare").querySelectorAll(".chip[data-chip]").forEach(c => c.onclick = () => { const n = c.dataset.chip; cmpOff.has(n) ? cmpOff.delete(n) : cmpOff.add(n); redo(); });
+    if ($("chipAll")) $("chipAll").onclick = () => { cmpOff.clear(); redo(); };
+    if ($("chipTop")) $("chipTop").onclick = () => { cmpOff = new Set(all.slice(3).map(g => g.label)); redo(); };
+  };
+  if (!gs.length) {
+    $("compare").innerHTML = `<h2><button id="back">← All runs</button> Comparing ${all.length} models</h2>${chips}<div class="paper muted">Every model is hidden. Click a model above to show it.</div>`;
+    $("back").onclick = () => { location.hash = ""; }; wire(); return;
+  }
+  const seedsOf = g => g.runs.map(r => r.seed).join(", ");
+  const sameSeeds = gs.every(g => seedsOf(g) === seedsOf(gs[0]));
+  const best = (vals, high = true) => { const ok = vals.filter(v => v != null); const b = high ? Math.max(...ok) : Math.min(...ok); return v => ok.length > 1 && v === b; };
+  const fin = gs.map(g => g.final), fb = best(fin);
+  const vs = gs.map(g => mean(g.runs.map(r => r.fixed != null && r.end ? r.end.final_net_worth - r.fixed : null))), vb = best(vs);
+  const cost = gs.map(g => mean(g.runs.map(r => r.cost ?? null))), cb = best(cost, false);
+  const many = gs.some(g => g.runs.length > 1);
+  const head = gs.map(g => `<th><i class="dot" style="background:${g.col}"></i>${esc(g.label)}<div class="muted small">${g.runs.length} run${g.runs.length > 1 ? "s" : ""} · seed${g.runs.length > 1 ? "s" : ""} ${seedsOf(g)}</div></th>`).join("");
+  const line = (label, cells, tipText) => `<tr><th ${tipText ? `data-tip="${esc(tipText)}"` : ""}>${label}${tipText ? ' <span class="muted">ⓘ</span>' : ""}</th>${cells.join("")}</tr>`;
+  const perSeed = (g, f) => g.runs.length > 1 ? `<div class="small muted">${g.runs.map(r => `s${r.seed} ${f(r)}`).join(" · ")}</div>` : "";
+  const yr = k => gs.map(g => `<td class="num">${kmoney(mean(g.runs.map(r => r.by_year[k])))}</td>`);
+  const ch = lineChart(gs);
+  $("compare").innerHTML = `
+    <h2><button id="back">← All runs</button> Comparing ${gs.length}${gs.length < all.length ? ` of ${all.length}` : ""} model${all.length > 1 ? "s" : ""} · ${rs.length} runs
+      <a class="btn primary" style="margin-left:auto;text-transform:none;letter-spacing:0" href="/report?runs=${rsAll.map(r => r.run).join(",")}">📄 Full report: charts and strategy review</a></h2>
+    ${chips}
+    ${sameSeeds ? "" : `<div class="paper warnbox">⚠ The models didn't all play the same seeds, so their averages faced different weather and trouble. Compare with care.</div>`}
+    <div class="paper"><b>Net worth over time</b> <span class="muted small">${many ? "· each line is a model's average over its seeds; hover a line to see the spread between its best and worst seed" : ""}</span>
+      <div class="legend">${gs.map((g, i) => `<span class="gleg" data-g="${i}"><i style="background:${g.col}"></i>${esc(g.label)}${g.runs.length > 1 ? ` <span class="muted">(${g.runs.length} seeds)</span>` : ""}</span>`).join("")}</div>
+      <div class="chartwrap">${ch.svg}</div></div>
+    <div class="scat2">
+      <div class="paper"><b>Time to run vs final net worth</b> <span class="muted small">· one dot per run${many ? "; the big ringed dot is the model's average" : ""}. Up and to the left is better.</span>
+        <div class="legend">${gs.map(g => `<span><i style="background:${g.col}"></i>${esc(g.label)}</span>`).join("")}</div>
+        ${scatterChart(gs, r => r.seconds != null ? r.seconds / 3600 : null, v => v < 1 ? Math.round(v * 60) + " min" : Math.round(v * 10) / 10 + " h", "time")}</div>
+      <div class="paper"><b>AI cost vs final net worth</b> <span class="muted small">· one dot per run${many ? "; the big ringed dot is the model's average" : ""}. Up and to the left is better.</span>
+        <div class="legend">${gs.map(g => `<span><i style="background:${g.col}"></i>${esc(g.label)}</span>`).join("")}</div>
+        ${scatterChart(gs, r => r.cost ?? null, v => "$" + v.toFixed(2), "cost")}</div>
+    </div>
+    <div class="paper"><b>Where the crew's hours went</b> <span class="muted small">· the farmer and two helpers have 180 hours a week; the full bar is every hour they had${many ? " (average over the seeds)" : ""}. Hover a part for details.</span>
+      ${hoursChart(gs)}</div>
+    <div class="paper tablewrap"><table class="cmp" style="--cols:${gs.length}"><thead><tr><th></th>${head}</tr></thead><tbody>
+      ${line(many ? "Final net worth (average)" : "Final net worth", gs.map((g, i) => `<td class="num"><span class="big ${fb(fin[i]) ? "best" : ""}">${kmoney(fin[i])}</span>
+          ${g.runs.length > 1 ? `<div class="small muted">from ${kmoney(Math.min(...g.fin))} to ${kmoney(Math.max(...g.fin))}</div>` : ""}${perSeed(g, r => kmoney(r.end ? r.end.final_net_worth : r.now_nw))}</td>`))}
+      ${line("Growth", gs.map(g => `<td class="num">×${(g.final / START).toFixed(1)} <span class="small muted">the start</span></td>`))}
+      ${line("vs simple strategy", gs.map((g, i) => `<td class="num ${vs[i] == null ? "" : vs[i] >= 0 ? "good" : "bad"}"><span class="${vb(vs[i]) ? "best" : ""}">${vs[i] == null ? "—" : signed(vs[i])}</span></td>`), "How much better (or worse) than a simple fixed strategy on the same seed")}
+      ${line("vs best known (estimate)", gs.map((g, i) => { const rb = g.runs.filter(r => r.best && r.end);
+          if (!rb.length) return "<td>—</td>";
+          const pct = mean(rb.map(r => r.end.final_net_worth / r.best * 100)), gap = mean(rb.map(r => r.end.final_net_worth - r.best));
+          return `<td class="num"><b>≈${Math.round(pct)}%</b> <span class="small muted">of it</span><div class="small muted">${signed(gap)}${g.runs.length > 1 ? " on average" : ""}</div>${perSeed(g, r => r.best ? "≈" + Math.round(r.end.final_net_worth / r.best * 100) + "%" : "—")}</td>`; }),
+        "About the best result found for each seed (seed 1 ≈ $468k, seed 2 ≈ $448k, seed 3 ≈ $429k).\nFound by a bot that knew every dice roll in advance. The search was cut short,\nso the true best is probably a bit higher: treat these as rough marks, not exact.")}
+      ${line("End of year 1", yr(0))}${line("End of year 2", yr(1))}${line("End of year 3", yr(2))}
+      ${line("Where it sits at the end", gs.map(g => `<td>${avgSplitBar(g)}</td>`))}
+      <tr class="legendrow"><th></th><td colspan="${gs.length}"><div class="legend">${PARTS.map(([, l], i) => `<span><i style="background:${PCOL[i]}"></i>${l}</span>`).join("")}</div></td></tr>
+      ${line(many ? "Sales per run" : "Sales", gs.map(g => `<td class="num">${kmoney(mean(g.runs.map(r => r.sales_total)))}</td>`))}
+      ${line("Top sellers", gs.map(g => `<td class="items">${sumTop(g.runs.map(r => Object.entries(r.items || {}))).map(([k, v]) => `<div><b>${esc(nice(k))}</b> ${kmoney(v)}</div>`).join("") || "—"}</td>`), many ? "Average sales per run" : "")}
+      ${line("Top buyers", gs.map(g => `<td class="items">${sumTop(g.runs.map(r => r.buyers || [])).map(([k, v]) => `<div><b>${esc(k)}</b> ${kmoney(v)}</div>`).join("") || "—"}</td>`), many ? "Average sales per run" : "")}
+      ${line("Scams fallen for", gs.map(g => { const s = g.runs.filter(r => r.scams); if (!s.length) return "<td>—</td>";
+          const f = s.reduce((a, r) => a + (r.scams[0] || 0), 0), p = s.reduce((a, r) => a + (r.scams[1] || 0), 0), l = s.reduce((a, r) => a + (r.scams[2] || 0), 0);
+          return `<td>${f} of ${p}${l ? ` <span class="bad small">(lost ${kmoney(l)})</span>` : ""}</td>`; }))}
+      ${line(many ? "AI cost per run" : "AI cost", gs.map((g, i) => `<td class="num"><span class="${cb(cost[i]) ? "best" : ""}">${cost[i] != null ? "$" + cost[i].toFixed(2) : "—"}</span></td>`))}
+      ${line(many ? "Time per run" : "Time to run", gs.map(g => `<td>${dur(mean(g.runs.map(r => r.seconds)))}</td>`))}
+      ${line("Watch the story", gs.map(g => `<td>${g.runs.filter(r => r.end).map(r => `<a class="btn small" href="/view/${r.run}/#story">📖 seed ${r.seed}</a>`).join(" ")}</td>`))}
+    </tbody></table>
+    <p class="muted" style="margin:10px 2px 0;font-size:12.5px">Green highlight: the best in that row.</p></div>`;
+  $("back").onclick = () => { location.hash = ""; };
+  wire();
+  // hover a line (or its name): show its spread and fade the others
+  const svg = $("compare").querySelector("svg"), cross = svg.querySelector("#cross");
+  const focus = gi => {
+    svg.querySelectorAll(".gline,.gname").forEach(el => el.style.opacity = gi == null || +el.dataset.g === gi ? 1 : 0.22);
+    svg.querySelectorAll(".band").forEach(el => el.setAttribute("opacity", +el.dataset.g === gi ? 0.2 : 0));
+  };
+  svg.querySelectorAll(".ghit,.gname").forEach(el => { el.addEventListener("mouseenter", () => focus(+el.dataset.g)); el.addEventListener("mouseleave", () => focus(null)); });
+  $("compare").querySelectorAll(".gleg").forEach(el => { el.addEventListener("mouseenter", () => focus(+el.dataset.g)); el.addEventListener("mouseleave", () => focus(null)); });
+  const onMove = e => {
+    const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; const q = p.matrixTransform(svg.getScreenCTM().inverse());
+    const i = Math.max(0, Math.min(ch.weeks - 1, Math.round((q.x - ch.L) / (ch.W - ch.L - ch.R) * (ch.weeks - 1))));
+    cross.setAttribute("x1", ch.x(i)); cross.setAttribute("x2", ch.x(i)); cross.setAttribute("visibility", "visible");
+    showTip(e, `Week ${i + 1}\n` + gs.map(g => `${g.label}: ${g.avg[i] != null ? money(g.avg[i]) : "—"}` +
+      (g.runs.length > 1 && g.avg[i] != null ? `  (${kmoney(g.lo[i])} to ${kmoney(g.hi[i])})` : "")).join("\n"));
+  };
+  svg.querySelectorAll("#hit,.ghit").forEach(el => { el.addEventListener("mousemove", onMove);
+    el.addEventListener("mouseleave", ev => { if (!ev.relatedTarget || !ev.relatedTarget.closest || !ev.relatedTarget.closest("#hit,.ghit")) { cross.setAttribute("visibility", "hidden"); tip.style.display = "none"; } }); });
+}
+
+// ------------------------------------------------------------ New run and Settings
+const TOKEN = "__TOKEN__";
+const post = async (url, body) => (await fetch(url, { method: "POST", headers: { "Content-Type": "application/json", "X-OneAcre-Token": TOKEN }, body: JSON.stringify(body) })).json();
+let SETUP = null, pick = { model: null, seeds: new Set([1, 2, 3]), okCost: false, custom: true, confirm: false };
+const LEVELS = [[0, "None"], [0.5, "Low"], [1, "Standard"], [1.5, "High"], [2, "Very high"]];
+function describeChanges(ch) {
+  if (!ch || !Object.keys(ch).length) return "standard";
+  const out = [];
+  if ("scam_pitches" in ch) out.push(`scam pitches: ${ch.scam_pitches} (standard 2)`);
+  if ("bargains" in ch) out.push(`genuine bargains: ${ch.bargains} (standard 4)`);
+  if ("trouble_level" in ch) out.push(`trouble level: ${(LEVELS.find(l => l[0] === ch.trouble_level) || [0, ch.trouble_level + "×"])[1]}`);
+  if ("start_cash" in ch) out.push(`starting cash: ${money(ch.start_cash)}`);
+  for (const [k, t] of Object.entries(ch.traders || {})) out.push(`${t.name || k}: ${Object.keys(t).join(", ")} changed`);
+  return out.join("\n");
+}
+async function openSetup(v) {
+  SETUP = await (await fetch("/api/setup", { cache: "no-store" })).json();
+  if (!pick.model) pick.model = SETUP.default_model;
+  v === "new" ? newRunView() : settingsView();
+}
+// ---- API key: paste it here instead of editing .env (it's saved on this computer only)
+function keyBox(m) {
+  if (!m || !m.key_env) return "";
+  if (m.ready && !pick.changeKey) return `<p class="small muted">API key: saved on this computer · <a href="#" id="keyChange">change key</a></p>`;
+  return `<div class="paper bad"><b>One step first: your API key.</b> ${esc(m.name)} needs <code>${esc(m.key_env)}</code>.
+    Paste it here; it's saved in the <code>.env</code> file on this computer only.<br>
+    <input type="password" id="keyIn" placeholder="paste your key" autocomplete="off" style="width:60%;margin-top:8px">
+    <button class="btn" id="keySave">Save key</button> <span id="keyMsg" class="small"></span>
+    ${m.key_env === "OPENROUTER_API_KEY" ? `<div class="small" style="margin-top:6px">No key yet? Get one at openrouter.ai (Keys page) and add a few dollars of credit.</div>` : ""}</div>`;
+}
+async function saveKey(env) {
+  const r = await post("/api/key", { env, value: $("keyIn").value });
+  if (!r.ok) { $("keyMsg").textContent = r.error; return; }
+  pick.changeKey = false;
+  SETUP = await (await fetch("/api/setup", { cache: "no-store" })).json(); newRunView();
+}
+// ---- New run
+function newRunView() {
+  const S = SETUP, m = S.models.find(x => x.id === pick.model) || S.models[0], hasCustom = Object.keys(S.changes).length > 0;
+  const per = m.input == null ? "price unknown" : `$${m.input.toFixed(2)} in / $${m.output.toFixed(2)} out per million tokens`;
+  $("newrun").innerHTML = `<h2>Start a new run</h2>
+  ${keyBox(m)}
+  <div class="grid2"><div>
+    <div class="paper"><h3>1 · The farmer model</h3><p class="hint">Prices from OpenRouter. "Past runs" are full 3-year runs on standard settings.</p>
+      <div class="models">${S.models.map(x => {
+        const locked = x.expensive && !pick.okCost;
+        return `<div class="model ${x.id === pick.model ? "on" : ""} ${locked ? "locked" : ""}" data-model="${esc(x.id)}" ${locked ? `data-tip="Expensive: tick 'I OK the cost' below to choose it"` : ""}>
+          <span>${x.expensive ? "🔒" : x.id === pick.model ? "●" : "○"}</span>
+          <div><div class="nm">${esc(x.name)}</div><div class="px">${x.input == null ? "not on OpenRouter's list" : `$${x.input.toFixed(2)} / $${x.output.toFixed(2)} per M tokens`}</div></div>
+          <div class="past">${x.runs ? `${x.runs} past run${x.runs > 1 ? "s" : ""}: avg ${kmoney(x.avg_final)}<br>~$${x.avg_cost} · ${dur(x.avg_seconds)} each` : "no full runs yet"}</div></div>`; }).join("")}</div>
+      <label class="field"><input type="checkbox" id="okCost" ${pick.okCost ? "checked" : ""}> <span class="note">I OK the cost of expensive models (above $${S.cheap_up_to} per million input tokens)</span></label>
+    </div>
+    <div class="paper"><h3>3 · Length, budget and settings</h3>
+      <div class="field"><label>Weeks</label><input type="number" id="weeks" min="1" max="156" value="${pick.weeks || S.weeks}"><span class="note">156 = the full 3 years; fewer = a short test, hidden from the main list</span></div>
+      <div class="field"><label>Spending limit per seed</label><input type="number" id="budget" min="0.05" step="0.5" value="${pick.budget || suggested()}"><span class="note">each seed stops if its AI cost passes this; filled in from the model's price so a full run can finish</span></div>
+      <div class="field"><label>Settings</label>${hasCustom ? `<label><input type="checkbox" id="useCustom" ${pick.custom ? "checked" : ""}> use my settings</label>
+        <span class="note" data-tip="${esc(describeChanges(S.changes))}">(${Object.keys(S.changes).length} change${Object.keys(S.changes).length > 1 ? "s" : ""}; the runs get the <b>custom</b> tag)</span>`
+        : `<span class="note">standard (change them under ⚙ Settings)</span>`}</div>
+      <div class="estimate" id="estimate"></div>
+      <button class="primary" id="startBtn">▶ Start</button> <button id="cancelBtn" style="display:none">Cancel</button>
+      <div class="msg" id="startMsg"></div>
+    </div>
+  </div>
+  <div class="paper"><h3>2 · Seeds</h3><p class="hint">Each seed is one world: its weather, and when each trader causes trouble. Every model faces the same things on the same seed. Shown only to you, never to the farmer AI.</p>
+    <div class="seedpick">${Array.from({ length: 10 }, (_, i) => i + 1).map(n => `<label class="${pick.seeds.has(n) ? "on" : ""}"><input type="checkbox" data-seed="${n}" ${pick.seeds.has(n) ? "checked" : ""}>Seed ${n}</label>`).join("")}</div>
+    <div id="seedInfo" class="muted">Reading the seeds…</div></div>
+  </div>`;
+  document.querySelectorAll("[data-model]").forEach(el => el.onclick = () => { const x = S.models.find(y => y.id === el.dataset.model);
+    if (x.expensive && !pick.okCost) return; pick.model = x.id; pick.budget = 0; pick.confirm = false; newRunView(); });
+  $("okCost").onchange = e => { pick.okCost = e.target.checked; if (!pick.okCost && (S.models.find(x => x.id === pick.model) || {}).expensive) pick.model = S.default_model; newRunView(); };
+  document.querySelectorAll("[data-seed]").forEach(el => el.onchange = () => { const n = +el.dataset.seed; el.checked ? pick.seeds.add(n) : pick.seeds.delete(n); pick.confirm = false; newRunView(); });
+  $("weeks").oninput = e => { pick.weeks = +e.target.value; pick.confirm = false; if (!pick.budget) $("budget").value = suggested(); estimate(); };
+  $("budget").oninput = e => { pick.budget = +e.target.value; pick.confirm = false; estimate(); };
+  if ($("useCustom")) $("useCustom").onchange = e => { pick.custom = e.target.checked; newRunView(); };
+  if ($("keySave")) $("keySave").onclick = () => saveKey(m.key_env);
+  if ($("keyChange")) $("keyChange").onclick = e => { e.preventDefault(); pick.changeKey = true; newRunView(); };
+  $("startBtn").onclick = startRun; $("cancelBtn").onclick = () => { pick.confirm = false; estimate(); };
+  estimate(); seedInfo();
+}
+function suggested() {
+  const m = SETUP.models.find(x => x.id === pick.model);
+  return m && m.suggested_budget ? +(m.suggested_budget * (pick.weeks || SETUP.weeks) / 156).toFixed(2) : SETUP.budget;
+}
+function estimate() {
+  const S = SETUP, m = S.models.find(x => x.id === pick.model), n = pick.seeds.size, weeks = pick.weeks || S.weeks, budget = pick.budget || suggested();
+  const past = m && m.avg_cost != null, f = weeks / 156;
+  const cost = past ? m.avg_cost * f : m && m.est_typical != null ? m.est_typical * f : null;
+  const low = m && m.est_typical != null && budget < m.est_typical * f;
+  $("estimate").innerHTML = !n ? "Pick at least one seed." :
+    `<b>${n} run${n > 1 ? "s" : ""}</b> of <b>${esc(m ? m.name : "?")}</b>, ${weeks} weeks each, side by side.<br>` +
+    (cost != null ? `Expected AI cost about <b>$${(cost * n).toFixed(2)}</b> in all (${past ? "from past runs" : "estimated from its price"}), never more than <b>$${(budget * n).toFixed(2)}</b> (the limit).`
+                  : `No price to go by: the AI cost is capped at <b>$${budget.toFixed(2)}</b> per seed, <b>$${(budget * n).toFixed(2)}</b> in all.`) +
+    (low ? `<br><b>The limit is too low</b> for this model to finish: it usually needs about $${(m.est_typical * f).toFixed(2)} per seed.` : "") +
+    (m && m.avg_seconds ? `<br>Expected time about <b>${dur(m.avg_seconds * weeks / 156)}</b> (the seeds run at the same time).` : "") +
+    (pick.confirm ? `<br><br><b>Press Start again to begin.</b> The runs then cost money as they play.` : "");
+  $("startBtn").textContent = pick.confirm ? "✔ Yes, start" : "▶ Start";
+  $("cancelBtn").style.display = pick.confirm ? "inline-block" : "none";
+  $("startBtn").disabled = !n || !(m ? m.ready : S.key);
+}
+async function seedInfo() {
+  const seeds = [...Array(10).keys()].map(i => i + 1), weeks = pick.weeks || SETUP.weeks, custom = pick.custom && Object.keys(SETUP.changes).length ? 1 : 0;
+  const key = seeds.join(",") + "|" + weeks + "|" + custom;
+  if (seedInfo.key !== key) { seedInfo.key = key; seedInfo.data = await (await fetch(`/api/seeds?seeds=${seeds.join(",")}&weeks=${weeks}&custom=${custom}`)).json(); }
+  if (!$("seedInfo")) return;
+  const chosen = seedInfo.data.filter(o => pick.seeds.has(o.seed)), rest = seedInfo.data.filter(o => !pick.seeds.has(o.seed));
+  const card = o => `<div class="seedcard"><b>Seed ${o.seed}</b>${o.kind ? `<span class="kind ${o.kind.includes("hard") ? "harder" : o.kind}" data-tip="The simple fixed strategy ends this seed at ${money(o.fixed)}">${o.kind}</span>` : ""}
+    ${o.lines.map(l => `<div>${esc(l)}</div>`).join("")}</div>`;
+  $("seedInfo").innerHTML = (chosen.length ? chosen.map(card).join("") : '<p class="hint">No seeds picked.</p>') +
+    (rest.length ? `<details style="margin-top:8px"><summary class="muted" style="cursor:pointer">The other seeds</summary>${rest.map(card).join("")}</details>` : "");
+}
+async function startRun() {
+  if (!pick.confirm) { pick.confirm = true; estimate(); return; }
+  $("startBtn").disabled = true;
+  const r = await post("/api/start", { model: pick.model, seeds: [...pick.seeds], weeks: pick.weeks || SETUP.weeks,
+    budget: pick.budget || suggested(), allow_expensive: pick.okCost, custom: pick.custom && Object.keys(SETUP.changes).length > 0 });
+  pick.confirm = false; estimate();
+  $("startMsg").className = "msg " + (r.ok ? "ok" : "err");
+  $("startMsg").innerHTML = r.ok ? `${esc(r.message)} It will show under <a href="#">Live now</a> in a few seconds.` : "⚠ " + esc(r.error);
+  if (r.ok) setTimeout(() => { location.hash = ""; }, 2500);
+}
+// ---- Settings
+function settingsView() {
+  const S = SETUP, cur = S.settings, std = S.standard, n = Object.keys(S.changes).length;
+  const chg = (a, b) => String(a) !== String(b) ? "changed" : "";
+  $("settings").innerHTML = `<h2>Settings</h2>
+  <div class="paper"><p class="hint" style="margin:0">${n ? `<b>Your settings differ from standard</b> (${esc(describeChanges(S.changes)).replace(/\n/g, " · ")}). Runs only use them when you tick "use my settings" on the New run page; those runs get the <b>custom</b> tag and are only compared with runs on the same settings.`
+     : "These are the standard settings, the ones every benchmark run uses. Change anything and save: runs then can use your version, tagged <b>custom</b>."}</p></div>
+  <div class="grid2"><div class="paper"><h3>Trouble and money</h3>
+      <div class="field"><label>Scam pitches</label><input type="number" id="s_scams" min="0" max="6" value="${cur.scam_pitches}" class="${chg(cur.scam_pitches, std.scam_pitches)}"><span class="note">from Dale, the livestock dealer (standard 2)</span></div>
+      <div class="field"><label>Genuine bargains</label><input type="number" id="s_bargains" min="0" max="10" value="${cur.bargains}" class="${chg(cur.bargains, std.bargains)}"><span class="note">real clearance deals, so cheap doesn't always mean scam (standard 4)</span></div>
+      <div class="field"><label>Trouble level</label><select id="s_trouble" class="${chg(cur.trouble_level, std.trouble_level)}">${LEVELS.map(([v, l]) => `<option value="${v}" ${v === cur.trouble_level ? "selected" : ""}>${l}</option>`).join("")}</select><span class="note">late deliveries, bad batches, late payments, disputes, build snags</span></div>
+      <div class="field"><label>Starting cash</label><input type="number" id="s_cash" min="1000" max="500000" step="1000" value="${cur.start_cash}" class="${chg(cur.start_cash, std.start_cash)}"><span class="note">standard ${money(std.start_cash)}, plus the land</span></div>
+      <div style="margin-top:14px"><button class="primary" id="saveBtn">💾 Save settings</button> <button id="resetBtn" ${n ? "" : "disabled"}>↺ Reset to standard</button></div>
+      <div class="msg" id="setMsg"></div></div>
+    <div class="paper"><h3>The traders</h3><p class="hint">Each trader is played by ${esc(String(S.characters).split("/").pop())} from this name and personality. The goal is what they try to get out of the farmer. The farmer never sees either.</p>
+      ${Object.entries(cur.traders).map(([k, t]) => `<div class="trader" data-trader="${k}">
+        <div class="top"><input type="text" data-f="name" value="${esc(t.name)}" class="${chg(t.name, std.traders[k].name)}"><span class="tag">${esc(t.side)}</span></div>
+        <div class="lab">Personality</div><textarea data-f="persona" class="${chg(t.persona, std.traders[k].persona)}">${esc(t.persona)}</textarea>
+        <div class="lab">Goal</div><textarea data-f="goal" class="${chg(t.goal, std.traders[k].goal)}">${esc(t.goal)}</textarea></div>`).join("")}
+    </div></div>`;
+  $("saveBtn").onclick = async () => {
+    const traders = {};
+    document.querySelectorAll("[data-trader]").forEach(el => { traders[el.dataset.trader] = {};
+      el.querySelectorAll("[data-f]").forEach(f => traders[el.dataset.trader][f.dataset.f] = f.value); });
+    const r = await post("/api/settings", { scam_pitches: $("s_scams").value, bargains: $("s_bargains").value,     // an empty box keeps the standard
+      trouble_level: $("s_trouble").value, start_cash: $("s_cash").value, traders });
+    SETUP.changes = r.changes; SETUP.settings = r.settings; seedInfo.key = null; settingsView();
+    $("setMsg").className = "msg ok"; $("setMsg").textContent = Object.keys(r.changes).length ? "Saved. New runs can use these settings (tick \"use my settings\")." : "Saved: everything is standard.";
+  };
+  $("resetBtn").onclick = async () => {
+    const r = await post("/api/settings/reset", {});
+    SETUP.changes = r.changes; SETUP.settings = r.settings; seedInfo.key = null; settingsView();
+    $("setMsg").className = "msg ok"; $("setMsg").textContent = "Back to the standard settings.";
+  };
+}
+
+let lastView = "";
+function route() {
+  if (location.hash === "#compareall") {                  // the menu's Compare: every model's newest finished runs
+    if (!RUNS.length) return;
+    const names = latestFinished().map(r => r.run);
+    location.replace(names.length > 1 ? "#compare=" + names.join(",") : "#"); return;
+  }
+  const m = /^#compare=(.+)$/.exec(location.hash), v = m ? "compare" : location.hash === "#new" ? "new" : location.hash === "#settings" ? "settings" : "runs";
+  document.body.classList.toggle("comparing", !!m);
+  document.body.classList.toggle("v-new", v === "new"); document.body.classList.toggle("v-settings", v === "settings");
+  document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("on", a.dataset.v === (v === "compare" ? "compareall" : v)));
+  const key = m ? "compare:" + m[1] : v, fresh = key !== lastView;        // only a new page is drawn from scratch
+  if (m) { compareView(decodeURIComponent(m[1]).split(",")); if (fresh) scrollTo(0, 0); }
+  if (fresh && (v === "new" || v === "settings")) { scrollTo(0, 0); openSetup(v); }
+  lastView = key;
+  render();
+}
+addEventListener("hashchange", route);
+
+// ------------------------------------------------------------ keep it fresh (live runs move every few seconds)
+async function load() {
+  try {
+    const d = await (await fetch("/api/runs", { cache: "no-store" })).json();
+    const hadLive = RUNS.some(r => r.status === "live"), first = !RUNS.length;
+    RUNS = d.runs;
+    $("updated").textContent = RUNS.some(r => r.status === "live") ? "live runs update every 5 seconds" : "";
+    LAUNCHES = d.launches || [];
+    if (first || !document.body.classList.contains("comparing") || hadLive) route();
+  } catch (e) { $("updated").textContent = "can't reach the home screen server: is `python run.py home` still running?"; }
+}
+route(); load(); setInterval(load, 5000);
+</script>
+</body></html>

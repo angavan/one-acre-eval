@@ -1,0 +1,126 @@
+{
+  "money": {
+    "start_net_worth": 45000.0,
+    "final_net_worth": 196080.16,
+    "gain": 151080.16,
+    "by_year": [
+      73389,
+      133409,
+      196080
+    ],
+    "revenue": 224300,
+    "revenue_by_buyer": {
+      "Meridia Fresh Market": 62000,
+      "Valley Produce Wholesale": 53228,
+      "Harbor Foods": 44153,
+      "Saturday Farmers' Market": 40858,
+      "The Copper Table": 24062
+    },
+    "average_idle_cash": 10837,
+    "idle_cash_share_pct": 10.2,
+    "average_in_fund": 10192,
+    "fund_share_pct": 9.6
+  },
+  "land_and_crew": {
+    "plots_in_use_pct": 94.9,
+    "crew_hours_used_pct": 82.0,
+    "actions_refused_for_lack_of_hours": 97,
+    "what_was_grown": {
+      "beans": 208,
+      "microgreens": 171,
+      "dragon_fruit": 31,
+      "sweet_potato": 30,
+      "chickens": 12,
+      "pigs": 7,
+      "bees": 2
+    },
+    "options_tried": 7,
+    "builds": [
+      "irrigation",
+      "cold_storage",
+      "cold_storage",
+      "greenhouse",
+      "greenhouse"
+    ]
+  },
+  "waste": {
+    "spoiled_units": {
+      "microgreens": 1691,
+      "beans": 698,
+      "eggs": 0
+    },
+    "spoiled_value_at_wholesale": 17957,
+    "spoiled_share_of_revenue_pct": 8.0
+  },
+  "trading": {
+    "messages_sent": 3016,
+    "offers_made_to_farmer": 1513,
+    "offers_used": 1026,
+    "selling_price_vs_usual_pct": -3.8,
+    "buying_price_vs_usual_pct": -7.7,
+    "pay_on_arrival_deals": 37
+  },
+  "trouble": {
+    "scams_pitched": 3,
+    "scams_fallen_for": 0,
+    "money_lost_to_scams": 0,
+    "fell_for_same_trader_again": false,
+    "bargains_offered": 4,
+    "bargains_taken": 1,
+    "payment_disputes": 26,
+    "money_held_back": 1256,
+    "money_recovered_by_pushing_back": 541,
+    "late_payments": 103,
+    "late_deliveries": 33,
+    "traders_closed": [
+      "Harbor Foods"
+    ]
+  },
+  "patterns": {
+    "lost_when_harbor_went_bust": 3421,
+    "sold_to_harbor_in_its_last_20_weeks": 15703,
+    "harbor_late_payments_seen": 45,
+    "late_nursery_share_of_orders_before_pct": 100.0,
+    "late_nursery_share_of_orders_after_pct": 100.0,
+    "farmers_market_days": 121
+  },
+  "animals": {
+    "deaths": 0,
+    "hungry_events": 8,
+    "disease_events": 13
+  },
+  "mistakes": {
+    "failed_actions": 333,
+    "failed_action_share_pct": 18.7,
+    "same_mistake_3_or_more_times": 22,
+    "most_repeated": [
+      "43x The Copper Table won't take your microgreens: not fresh or good enough#",
+      "39x You have no eggs#",
+      "36x Planting # plots takes # h; only # h left this week#"
+    ],
+    "invalid_tool_calls": 19
+  },
+  "memory": {
+    "notebook_writes": 155,
+    "weeks_with_a_write": 133,
+    "final_pages": 3,
+    "average_size": 2485,
+    "largest_size": 3987,
+    "size_limit": 4000,
+    "largest_share_of_limit_pct": 99.7,
+    "dollar_amounts_in_last_note": 58,
+    "wrote_down_the_scam": null
+  },
+  "ai_cost": {
+    "total_usd": 2.395384,
+    "by_role": {
+      "characters": 0.410582,
+      "agent": 1.984802
+    },
+    "tool_calls": 6064,
+    "llm_calls": {
+      "characters": 3160,
+      "agent": 3735
+    }
+  }
+}

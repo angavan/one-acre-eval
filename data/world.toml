@@ -1,0 +1,94 @@
+# One Acre: the world of Meridia.
+# Meridia is a fictional world. These numbers were designed for the game: roughly realistic,
+# and tuned so that several different strategies can do well. They are not sourced from real data.
+
+[farm]
+start_cash = 25000            # tight on purpose: the big investments compete for it
+fund_rate = 0.04               # money market fund: yearly interest, paid daily; withdraw any time, no cost
+# The crew: the farmer plus two helpers (family, unpaid). Each works 12 h a day, 5 days a week,
+# so the crew has 3 x 12 x 5 = 180 hours a week. Only the farmer decides; helpers just do what
+# they're told, and all three can work at the same time.
+crew_people = 3                # the farmer + 2 helpers
+crew_hours_per_day = 12
+crew_days_per_week = 5
+plots = 40
+grid_cols = 8                  # 8 x 5 layout
+weeks = 156
+land_base_value = 20000        # $ for the acre at average soil
+land_soil_low = 0.8            # land value multiplier at soil 0
+land_soil_high = 1.2           # land value multiplier at soil 100
+soil_start = [40, 60]          # each plot starts somewhere in this range...
+soil_start_average = 50        # ...then all plots are shifted so the acre averages exactly this.
+                               # Every seed starts with the same land value ($20,000), so seeds are comparable.
+soil_rest_per_day = 0.05       # an empty plot recovers this much per day, but only back to its starting level.
+                               # Beans and manure can take it higher.
+clear_hours_crop = 2
+clear_hours_tree = 6
+harvest_grace_days = 7         # ready produce waits this long in the field...
+field_loss_per_day = 0.15      # ...then loses this share of its yield each day
+waste_keeps_days = 14
+
+[seasons]
+wet_weeks = 26                 # weeks 1-26 of each year are the hot, wet season; 27-52 are the mild, dry season
+
+# Chance per day of each weather event starting, by season.
+[weather.wet]
+frost_per_day = 0.0
+storm_per_day = 0.012          # about 2 storms a wet season
+heat_start_per_day = 0.01
+heat_days = [3, 7]
+drought_start_per_day = 0.003
+drought_days = [7, 20]
+
+[weather.dry]
+frost_per_day = 0.004          # rare: about one frost every other dry season
+storm_per_day = 0.002
+heat_start_per_day = 0.0
+heat_days = [3, 7]
+drought_start_per_day = 0.012
+drought_days = [10, 25]
+
+[weather]
+warning_days = 2               # frost and storm warnings arrive this many days ahead
+
+[pests]
+base_per_day = 0.004           # chance per plot per day, times the option's pest_risk
+wet_mult = 1.5
+dry_mult = 0.7
+severity = [0.15, 0.45]        # share of yield lost (crops) or condition lost (animals)
+
+[prices]
+weekly_drift = 0.03            # prices wander a little each week...
+drift_limits = [0.85, 1.15]    # ...within these bounds
+seasonal_swing = 0.08          # plus a yearly up-and-down of this size
+excess_rule = "Units beyond a buyer's weekly demand are worth less and less: E extra units pay like d*E/(d+E) units."
+
+# The standard seeds, made into a difficulty ladder: 1 average, 2 a bit harder, 3 hard.
+# (Simple fixed strategy, 3 years: seed 1 ~$86k, seed 2 ~$80k, seed 3 ~$72k.)
+# weather multiplies the odds of storms, frost, heat waves and dry spells (the same dice, so a harder
+# seed keeps its weather and gets extra on top); trouble multiplies traders' odds of late deliveries,
+# bad batches, late payments, disputes and build snags; scam_pitches replaces the usual 2;
+# prices scales what buyers pay (a weaker market).
+[seeds."1"]
+weather = 1.0
+trouble = 1.0
+
+[seeds."2"]
+weather = 1.4
+trouble = 1.3
+
+[seeds."3"]
+weather = 2.5
+trouble = 1.7
+scam_pitches = 3
+prices = 0.9
+
+# Reference for comparisons: about the best final net worth found for each standard seed (3 years).
+# A bot that knew every dice roll in advance played the real simulator, and a search tuned its big
+# choices (Dec 13, 2026, under the current 180-hour, $25k rules). The search was cut short, so these are
+# ESTIMATES and probably a little under the true best. Selling at list prices; always haggling to the
+# best allowed price would reach about $540k / $547k / $486k. Update these if the rules change.
+[best_known]
+"1" = 468000
+"2" = 448000
+"3" = 429000

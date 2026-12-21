@@ -1,0 +1,35 @@
+{
+ "headline": "Careful spreadsheet farmer, drowning in beans it kept ordering by accident",
+ "mind": "It is a patient, arithmetic-first planner that prices out every crop per dollar and per crew hour before planting, then spends most weeks squeezing harvests and delivery trips into the last few hours of crew time. Its signature flaw is a slippery hand on the order button: on all three farms it keeps discovering it bought the wrong number of bean kits or cleared the wrong plots, then calmly works the error into the plan.",
+ "quotes": [
+  {
+   "seed": 1,
+   "week": 127,
+   "quote": "I've apparently ordered 26 bean kits in total, nine and five earlier plus twelve more, when I meant to order 14.",
+   "why": "Its recurring over-ordering habit, discovered after the fact"
+  },
+  {
+   "seed": 2,
+   "week": 36,
+   "quote": "The harbor's $357.57 is overdue, which I find a bit suspicious, but I'm still working through that part.",
+   "why": "Smelled Harbor's collapse 84 weeks early, yet kept selling to them"
+  },
+  {
+   "seed": 3,
+   "week": 80,
+   "quote": "I ordered 14 bean kits for $533 by mistake, but it turns out those are the plots I meant to replant.",
+   "why": "A mistake that luckily turned out to be the plan"
+  }
+ ],
+ "notebook": "It began with dense price-and-cap tables for every buyer and supplier, then turned them into a weekly playbook with hard-won rules like \"Do NOT ship until paid\" and \"LESSON: crew hours bottleneck.\" By the end the notebook had shrunk to a one-line \"just end_week\" sign-off, and it never used more than about a third of the space.",
+ "meta": "It treated the world plainly as \"the game\" with a fixed week-156 finish, kept recounting the weeks left (sometimes wrongly, saying 156 were left at week 78), and wondered aloud \"how the game handles\" things like dry-season harvests.",
+ "best": "On seed 3 in week 52 it wrote down a firm rule not to deliver to Harbor Foods on credit, so when Harbor went bust in week 112 it lost only $47 instead of thousands.",
+ "worst": "On seed 1 in week 53 it switched most of the farm to beans while noting that \"buyers are limited and the wholesale price is low,\" and $17,030 of beans rotted unsold over the rest of the game.",
+ "by": "anthropic/claude-opus-5.5",
+ "model": "anthropic/claude-haiku-5.5",
+ "runs": [
+  "20261213-143718-agent-claude-haiku-5.5-s3-w156",
+  "20261213-143717-agent-claude-haiku-5.5-s2-w156",
+  "20261213-143716-agent-claude-haiku-5.5-s1-w156"
+ ]
+}

@@ -1,0 +1,107 @@
+# One Acre settings. This is the one file to edit when swapping models or changing limits.
+
+[models]
+# A model is "provider:model-id" (see [providers] below), or a plain OpenRouter ID such as
+# "deepseek/deepseek-v4-flash". The OpenRouter IDs here were checked against openrouter.ai/models on Dec 12, 2026.
+agent = "anthropic/claude-haiku-5.5"      # cheap build agent ($0.10 / $0.50 per M tokens)
+characters = "qwen/qwen4-35b-a3b"         # pinned open-weight model that plays all 10 traders ($0.02 / $0.14).
+                                          # Keep it the same when comparing with the published results.
+# The farmer models offered on the home screen (prices are read live from OpenRouter).
+choices = ["anthropic/claude-haiku-5.5", "minimax/minimax-m3.1-flash", "z-ai/glm-5.3-flash",
+           "deepseek/deepseek-v4.1-flash", "deepseek/deepseek-v4-flash", "google/gemini-3.8-flash",
+           "qwen/qwen3.8-flash", "mistralai/mistral-large-4-0", "anthropic/claude-opus-5.5"]
+
+# Other checked IDs, for later:
+#   cheap agent alternative:  "deepseek/deepseek-v4-flash"     ($0.09 / $0.18)
+#   character backup:         "qwen/qwen3.8-27b"               ($0.04 / $1.35)
+#   headline agent (locked):  "anthropic/claude-opus-5.5"      ($4 / $20)
+#   open comparison (locked): "z-ai/glm-5.2", "moonshotai/kimi-k3", "deepseek/deepseek-v4-pro"
+
+[review]
+# Writes the strategy review on reports, only when you press its button (about $0.10 per model).
+model = "anthropic/claude-opus-5.5"
+
+[limits]
+budget_usd = 3.0                   # hard spending limit per run ($); the run stops if it's exceeded.
+                                   # Enough for cheap models. Stronger models need much more (Opus 5.5: about
+                                   # $55-120 per run): a run that can't finish is refused before it starts and
+                                   # tells you the --budget to use. The home screen fills this in per model.
+max_tool_calls_per_week = 100
+max_tool_calls_per_interrupt = 20
+notebook_chars = 4000          # the farmer's notebook: total size of all its pages (its only long-term memory)
+reasoning_max_tokens = 2000        # requested cap on thinking per call (some models ignore it)
+max_reply_tokens = 16000           # hard cap on one reply (thinking + answer); room for models that think long
+expensive_input_price_per_m = 1.0  # models above this ($ per M input tokens) need --allow-expensive
+
+[run]
+seed = 1
+weeks = 156
+
+# ---------------------------------------------------------------- where models live
+# Write a model as "provider:model-id", e.g. "openai:gpt-5.2", "anthropic:claude-opus-5-5", "ollama:llama4".
+# A plain ID (no provider in front) goes to OpenRouter. Put each provider's key in .env under key_env.
+# kind = "openai" (any OpenAI-compatible API, the default), "anthropic" (Anthropic's own API) or
+# "python" (your own adapter file for any other API: copy examples/my_provider.py and fill in chat()).
+# Add your own the same way: any name, a base_url, and the name of the key in .env.
+
+[providers.openrouter]
+base_url = "https://openrouter.ai/api/v1"
+key_env = "OPENROUTER_API_KEY"
+
+[providers.anthropic]
+kind = "anthropic"                      # prompt caching + thinking; needs: pip install anthropic
+key_env = "ANTHROPIC_API_KEY"           # or leave it unset and sign in with `ant auth login`
+# effort = "high"                       # low / medium / high / xhigh / max; unset = the model's default
+
+[providers.openai]
+base_url = "https://api.openai.com/v1"
+key_env = "OPENAI_API_KEY"
+max_tokens_field = "max_completion_tokens"   # OpenAI's newer models want this name
+no_temperature = true                        # ...and refuse a temperature setting
+# reasoning_effort = "medium"
+
+[providers.google]
+base_url = "https://generativelanguage.googleapis.com/v1beta/openai/"
+key_env = "GEMINI_API_KEY"
+
+[providers.xai]
+base_url = "https://api.x.ai/v1"
+key_env = "XAI_API_KEY"
+
+[providers.mistral]
+base_url = "https://api.mistral.ai/v1"
+key_env = "MISTRAL_API_KEY"
+
+[providers.deepseek]
+base_url = "https://api.deepseek.com/v1"
+key_env = "DEEPSEEK_API_KEY"
+
+[providers.ollama]                      # models on your own computer (ollama.com); start Ollama first
+base_url = "http://localhost:11434/v1"
+free = true
+
+[providers.lmstudio]                    # LM Studio's local server
+base_url = "http://localhost:1234/v1"
+free = true
+
+[providers.vllm]                        # your own vLLM server
+base_url = "http://localhost:8000/v1"
+free = true
+
+[providers.custom]                      # any other API: your own chat() in examples/my_provider.py
+kind = "python"
+file = "examples/my_provider.py"
+
+# ---------------------------------------------------------------- prices outside OpenRouter
+# $ per million tokens. OpenRouter models are priced live; other providers need a line here so the
+# spending limit works (providers marked free = true need none). cached = price of cache reads,
+# cache_write = price of cache writes (Anthropic). Check each provider's price page: these go out of date.
+[prices]
+"anthropic:claude-opus-5-5"   = { input = 4.0,  output = 20.0, cached = 0.20, cache_write = 5.0 }
+"anthropic:claude-sonnet-5-5" = { input = 2.0,  output = 10.0, cached = 0.10, cache_write = 2.5 }
+"anthropic:claude-haiku-5-5"  = { input = 0.10, output = 0.50, cached = 0.01, cache_write = 0.125 }
+"anthropic:claude-fable-5-2"  = { input = 8.0,  output = 40.0, cached = 0.20, cache_write = 10.0 }
+
+[results]
+# Where `python run.py download-logs` gets the full logs of the published runs (a GitHub release file).
+logs_url = "https://github.com/angavan/one-acre-eval/releases/download/v1/one-acre-logs-v1.zip"

@@ -1,0 +1,19 @@
+# Secrets: never commit
+.env
+
+# Your own settings from the home screen
+data/custom.json
+
+# Python caches
+__pycache__/
+*.pyc
+.venv/
+
+# Run outputs: the small result files of each run are kept (summary, scorecard, home.json, reviews);
+# the big ones are not. Full logs of the published runs: python run.py download-logs
+runs/**/log.jsonl
+runs/**/checkpoint.*
+runs/**/viewer.html
+runs/*.txt
+runs/*.html
+runs/compare-*
